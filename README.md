@@ -41,16 +41,24 @@ npm run preview   # serves dist/
 
 ## Deploy
 
-Connect this repository to a Cloudflare Pages project with these settings:
+The Cloudflare Pages project `kelou-site` is connected to this repository and
+deploys every push to `shrek`. Other branches get preview deployments.
 
 | Setting | Value |
 | --- | --- |
 | Production branch | `shrek` |
 | Build command | `npm run build` |
 | Build output directory | `dist` |
-| Custom domain | `kelou.org` |
+| Custom domains | `kelou.org`, and `www.kelou.org`, which a redirect rule sends to `kelou.org` with a 301 |
 
 Pages serves `dist/404.html` for any path that doesn't exist.
+
+After a Kelou release, start a new deployment so the changelog, the version
+and `/install.sh` pick it up:
+
+```sh
+cf pages deployments create kelou-site --branch shrek
+```
 
 ## Design rules
 
