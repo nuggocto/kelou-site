@@ -82,8 +82,12 @@ const version = releases[0].version;
     <p>
       Then run <code>kelou</code>. To put the timer in your bar, copy the Waybar or Omarchy Shell module from the <a
         href={`${REPO}#bar`}>README</a
-      >. The README also covers <a href={`${REPO}#release-binary-x86_64-linux`}>installing by hand</a> and building from
-      source.
+      >.
+    </p>
+    <p class="after">
+      To install by hand, download the tarball and its checksum from the <a href={`${REPO}/releases/latest`}
+        >latest release</a
+      > and follow the <a href={`${REPO}#release-binary-x86_64-linux`}>README steps</a>.
     </p>
   </section>
 
@@ -143,5 +147,8 @@ const version = releases[0].version;
   }
   .steps p {
     margin-bottom: 10px;
+  }
+  .after {
+    margin-top: 12px;
   }
 </style>
