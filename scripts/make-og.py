@@ -1,6 +1,6 @@
 """Render public/og.png, the 1200x630 link preview, from the built site.
 
-Run `npm run build` first. Needs Firefox (headless) on PATH.
+Run `bun run build` first. Needs Firefox (headless) on PATH.
 Usage: python scripts/make-og.py
 """
 import os, re, shutil, subprocess, tempfile

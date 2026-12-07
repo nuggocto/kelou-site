@@ -4,19 +4,19 @@ Static Astro site for [kelou.org](https://kelou.org), deployed on Cloudflare Pag
 
 ## Development
 
-Uses Node 24 (pinned in `.node-version`).
+Uses Bun (`1.4.5`, pinned in `.bun-version` and `package.json`).
 
 ```sh
-npm install
-npm run dev
-npm run build
+bun install
+bun run dev
+bun run build
 ```
 
 ## Deployment
 
 Deployed automatically on Cloudflare Pages (`kelou-site` -> `kelou.org`) from the `shrek` branch:
 
-- **Build command:** `npm run build`
+- **Build command:** `bun run build`
 - **Build output directory:** `dist`
 - **Custom domain:** `kelou.org` (with `www.kelou.org` redirecting 301 to `https://kelou.org`)
 
