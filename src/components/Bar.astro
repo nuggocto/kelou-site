@@ -1,0 +1,101 @@
+---
+// The Waybar module from the same capture as the terminal picture: the real
+// `kelou status --waybar` output, with its tooltip open below it.
+import capture from "../data/capture.json";
+import type { Capture } from "../lib/terminal";
+
+const screen = capture as Capture;
+const { text, tooltip } = screen.waybar;
+const [title, note] = tooltip.split("\n");
+
+// Work out the wall clock from the card's end time and the time left, so the
+// bar's clock agrees with the screenshot.
+const top = screen.cells.map((row) => row.map((c) => c[0]).join("")).join("\n");
+const until = top.match(/until (\d\d):(\d\d)/);
+const left = text.match(/^(\d+):(\d\d)/);
+let clock = "11:02";
+if (until && left) {
+  const end = Number(until[1]) * 60 + Number(until[2]);
+  const now = end - Math.ceil(Number(left[1]) + Number(left[2]) / 60);
+  clock = `${String(Math.floor(now / 60) % 24).padStart(2, "0")}:${String(now % 60).padStart(2, "0")}`;
+}
+const date = top.split("\n")[0].trim().replace(/^kelou\s+/, "");
+---
+
+<div class="bar-scene" role="img" aria-label={`Waybar showing "${text}", with a tooltip that reads "${title}" and "${note}".`}>
+  <div class="bar">
+    <span class="workspaces"><b>1</b> 2 3</span>
+    <span class="centre">
+      <span>{date} {clock}</span>
+      <span class="kelou">{text}</span>
+    </span>
+    <span class="tray">100%</span>
+  </div>
+  <div class="tooltip">
+    <span>{title}</span>
+    <span>{note}</span>
+  </div>
+</div>
+
+<style>
+  .bar-scene {
+    font-family: var(--mono);
+    font-size: var(--small);
+    line-height: 1.5;
+  }
+  .bar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 16px;
+    padding: 5px 14px;
+    border-radius: 6px;
+    background: var(--ink);
+    color: #e9e2d2;
+  }
+  .workspaces {
+    color: #8f877a;
+  }
+  .workspaces b {
+    color: #e9e2d2;
+    font-weight: 400;
+  }
+  .centre {
+    display: flex;
+    gap: 20px;
+    white-space: nowrap;
+  }
+  .kelou {
+    color: #e5806f;
+  }
+  .tray {
+    justify-self: end;
+    color: #8f877a;
+  }
+  .tooltip {
+    display: flex;
+    flex-direction: column;
+    width: max-content;
+    max-width: 100%;
+    margin: 8px 0 0 auto;
+    margin-right: max(0px, calc(50% - 250px));
+    padding: 8px 12px;
+    border: 1px solid var(--ink);
+    border-radius: 4px;
+    background: var(--paper-light);
+  }
+  @media (max-width: 640px) {
+    .workspaces,
+    .tray,
+    .centre > span:first-child {
+      display: none;
+    }
+    .bar {
+      grid-template-columns: 1fr;
+      justify-items: center;
+    }
+    .tooltip {
+      margin-inline: auto;
+    }
+  }
+</style>

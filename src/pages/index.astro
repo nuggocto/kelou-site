@@ -1,0 +1,147 @@
+---
+import Base from "../layouts/Base.astro";
+import Heron from "../components/Heron.astro";
+import Terminal from "../components/Terminal.astro";
+import Bar from "../components/Bar.astro";
+import Command from "../components/Command.astro";
+import Changelog from "../components/Changelog.astro";
+import { loadChangelog, REPO } from "../lib/changelog";
+
+const releases = await loadChangelog();
+const version = releases[0].version;
+---
+
+<Base
+  title="Kelou, a Pomodoro timer for the Linux terminal"
+  description="Pick a task in the terminal, write down where to start, and close the window. Waybar keeps showing the task and the time left."
+  version={version}
+>
+  <section class="wrap hero">
+    <Heron label="Ink drawing of a heron bending over a brass bowl of water, with one drop falling from its beak." />
+    <h1>Kelou</h1>
+    <p class="lede">
+      A Pomodoro timer for the Linux terminal. Pick a task, write down where to start, and close the window. Waybar
+      keeps showing the task and the time left on every workspace.
+    </p>
+    <div class="actions">
+      <a class="button primary" href="#install">Install {version}</a>
+      <a class="button" href={REPO}>Source on GitHub</a>
+    </div>
+    <p class="small soft">For x86_64 Linux. Free and open source.</p>
+  </section>
+
+  <section class="wrap block" aria-labelledby="looks">
+    <h2 id="looks">How it looks</h2>
+    <figure>
+      <Terminal label="The Kelou TUI during a focus interval. The card shows the time left on the task Write the import example and its note, Start from the import example in the README. Below it, a Todo list and a small heron drinking from its bowl." />
+      <figcaption class="small soft">A focus interval at 80×24. The heron below the card drinks while you work.</figcaption>
+    </figure>
+    <figure>
+      <Bar />
+      <figcaption class="small soft">The same task in Waybar. Hover over it to read the note.</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap block" aria-labelledby="does">
+    <h2 id="does">What it does</h2>
+    <ul class="facts">
+      <li>One task is Current, with a note saying where to start.</li>
+      <li>
+        The deadline lives in a SQLite file, not in the window. Close the terminal and the timer keeps counting, through
+        suspend and reboot.
+      </li>
+      <li>Waybar and Omarchy Shell show the task and the time left. Click to open Kelou, right-click to pause.</li>
+      <li>Todo, Done today and History hold the rest of your tasks, each with its notes.</li>
+      <li>Everything stays in one file on your machine. No account, no network.</li>
+      <li>It uses your terminal's colours and honours <code>NO_COLOR</code>.</li>
+    </ul>
+  </section>
+
+  <section class="wrap block" id="install" aria-labelledby="install-title">
+    <h2 id="install-title">Install</h2>
+    <div class="steps">
+      <div>
+        <h3>Any Linux distribution</h3>
+        <p class="soft">
+          Downloads the x86_64 release, checks its SHA-256 and puts <code>kelou</code> in <code>~/.local/bin</code>. Needs
+          glibc 2.35 or newer and SQLite. <a href="/install.sh">Read the script</a>.
+        </p>
+        <Command code="curl -fsSL https://kelou.org/install.sh | sh" label="the install script command" />
+      </div>
+      <div>
+        <h3>Arch Linux</h3>
+        <p class="soft">From the AUR, with <code>yay</code> or <code>paru</code>.</p>
+        <Command code="yay -S kelou-bin" label="the Arch install command" />
+      </div>
+      <div>
+        <h3>Nix</h3>
+        <p class="soft">With flakes enabled.</p>
+        <Command code="nix profile install github:nuggocto/kelou" label="the Nix install command" />
+      </div>
+    </div>
+    <p>
+      Then run <code>kelou</code>. To put the timer in your bar, copy the Waybar or Omarchy Shell module from the <a
+        href={`${REPO}#bar`}>README</a
+      >. The README also covers <a href={`${REPO}#release-binary-x86_64-linux`}>installing by hand</a> and building from
+      source.
+    </p>
+  </section>
+
+  <section class="wrap block" id="changelog" aria-labelledby="changelog-title">
+    <h2 id="changelog-title">Changelog</h2>
+    <Changelog releases={releases} />
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding-top: 40px;
+  }
+  .hero :global(.heron) {
+    margin-bottom: 24px;
+  }
+  .lede {
+    margin-top: 16px;
+    max-width: 36rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 28px 0 12px;
+  }
+  .block {
+    margin-top: 88px;
+  }
+  .block > h2 {
+    margin-bottom: 20px;
+  }
+  figure + figure {
+    margin-top: 36px;
+  }
+  figcaption {
+    margin-top: 10px;
+  }
+  .facts {
+    padding-left: 1.1em;
+    max-width: 38rem;
+  }
+  .facts li + li {
+    margin-top: 10px;
+  }
+  .facts li::marker {
+    color: var(--drop);
+  }
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    margin-bottom: 32px;
+  }
+  .steps h3 {
+    margin-bottom: 2px;
+  }
+  .steps p {
+    margin-bottom: 10px;
+  }
+</style>

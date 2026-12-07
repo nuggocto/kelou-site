@@ -1,0 +1,50 @@
+---
+import capture from "../data/capture.json";
+import { CELL_H, CELL_W, layout, type Capture } from "../lib/terminal";
+
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+const screen = capture as Capture;
+const { shapes, runs } = layout(screen);
+const pad = 14;
+const width = screen.cols * CELL_W + pad * 2;
+const height = screen.rows * CELL_H + pad * 2;
+---
+
+<svg class="terminal" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label}>
+  <rect x="0.5" y="0.5" width={width - 1} height={height - 1} rx="8" fill="#fbf8f1" stroke="#d8cdb7" />
+  <g transform={`translate(${pad} ${pad})`}>
+    {
+      shapes.map((s) =>
+        s.stroke ? (
+          <path d={s.d} fill="none" stroke={s.stroke} stroke-width="1.2" opacity={s.opacity} />
+        ) : (
+          <path d={s.d} fill={s.fill} opacity={s.opacity} />
+        ),
+      )
+    }
+    {
+      runs.map((t) => (
+        <text x={t.x} y={t.y} fill={t.fill} opacity={t.opacity} font-weight={t.bold ? 700 : 400}>
+          {t.text}
+        </text>
+      ))
+    }
+  </g>
+</svg>
+
+<style>
+  .terminal {
+    display: block;
+    width: 100%;
+    height: auto;
+    font-family: var(--mono);
+    font-size: var(--small);
+  }
+  .terminal text {
+    white-space: pre;
+  }
+</style>

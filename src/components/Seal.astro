@@ -1,0 +1,26 @@
+---
+import { KE, LOU } from "../lib/seal-glyphs";
+
+interface Props {
+  height: number;
+  class?: string;
+}
+
+const { height, class: className } = Astro.props;
+// Each glyph sits in a 1000-unit square; the seal adds a 120-unit margin.
+const width = Math.round((height * 1240) / 2300);
+---
+
+<svg
+  class={className}
+  width={width}
+  height={height}
+  viewBox="0 0 1240 2300"
+  role="img"
+  aria-label="刻漏"
+>
+  <rect width="1240" height="2300" rx="70" fill="#a8352a" />
+  <rect x="50" y="50" width="1140" height="2200" rx="40" fill="none" stroke="#fbf8f1" stroke-width="22" />
+  <path d={KE} fill="#fbf8f1" transform="translate(120 130)" />
+  <path d={LOU} fill="#fbf8f1" transform="translate(120 1170)" />
+</svg>

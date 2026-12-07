@@ -1,0 +1,177 @@
+---
+import "@fontsource-variable/source-serif-4";
+import "@fontsource-variable/jetbrains-mono";
+import "../styles/global.css";
+import Seal from "../components/Seal.astro";
+import { REPO } from "../lib/changelog";
+
+interface Props {
+  title: string;
+  description: string;
+  version: string;
+}
+
+const { title, description, version } = Astro.props;
+const canonical = new URL(Astro.url.pathname.replace(/index\.html$/, ""), Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#f4eee1" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL("/og.png", Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="visually-hidden skip" href="#main">Skip to content</a>
+    <header class="wrap site-header">
+      <a class="brand" href="/" aria-label="Kelou home">
+        <Seal height={34} />
+        <span>Kelou</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="/#install">Install</a>
+        <a href="/#changelog">Changelog</a>
+        <a href={REPO}>GitHub</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <svg class="brushline" viewBox="0 0 760 12" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M2,7 C160,3 420,2 758,6 C560,10 250,11 2,7 Z" fill="#1d1b19" opacity="0.55" />
+      </svg>
+      <div class="wrap footer-grid">
+        <div class="footer-about">
+          <Seal height={64} />
+          <p class="small soft">
+            <em>Kèlòu</em> (刻漏) is an old Chinese word for a water clock. Kelou {version} is free software under the
+            Apache 2.0 license, made by <a href="https://github.com/nuggocto">nuggocto</a>.
+          </p>
+        </div>
+        <nav class="footer-links small" aria-label="Footer">
+          <div>
+            <h2 class="small soft">Project</h2>
+            <a href={REPO}>Source code</a>
+            <a href={`${REPO}/releases/latest`}>Latest release</a>
+            <a href={`${REPO}/issues`}>Report a bug</a>
+            <a href="https://aur.archlinux.org/packages/kelou-bin">AUR package</a>
+          </div>
+          <div>
+            <h2 class="small soft">This site</h2>
+            <a href="/#install">Install</a>
+            <a href="/#changelog">Changelog</a>
+            <a href="https://github.com/nuggocto/kelou-site">Site source</a>
+          </div>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .skip:focus {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    display: block;
+    padding: 8px 16px;
+  }
+  .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 28px 0 0;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--ink);
+    font-weight: 650;
+    text-decoration: none;
+  }
+  .site-header nav {
+    display: flex;
+    gap: 22px;
+  }
+  .site-header nav a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .site-header nav a:hover {
+    color: var(--drop);
+    text-decoration: underline;
+  }
+  .site-footer {
+    margin-top: 96px;
+    padding-bottom: 48px;
+  }
+  .brushline {
+    display: block;
+    width: min(100% - 32px, 760px);
+    height: 12px;
+    margin: 0 auto 40px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+  }
+  .footer-about {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    max-width: 30rem;
+  }
+  .footer-about :global(svg) {
+    flex: none;
+  }
+  .footer-links {
+    display: flex;
+    gap: 48px;
+  }
+  .footer-links div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .footer-links h2 {
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+  .footer-links a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .footer-links a:hover {
+    color: var(--drop);
+    text-decoration: underline;
+  }
+  @media (max-width: 640px) {
+    .site-header nav {
+      gap: 14px;
+    }
+    .site-header nav a:first-child {
+      display: none;
+    }
+    .footer-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

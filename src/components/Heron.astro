@@ -1,0 +1,111 @@
+---
+// The heron at the water clock, drawn as brush and ink. `dry` empties the
+// bowl and takes away the drop, for the 404 page.
+interface Props {
+  dry?: boolean;
+  label: string;
+}
+
+const { dry = false, label } = Astro.props;
+const ink = "#1d1b19";
+---
+
+<svg class="heron" viewBox="30 84 470 248" role="img" aria-label={label}>
+  <defs>
+    <!-- Wobbles every edge a little, like a brush on paper. -->
+    <filter id="heron-edge" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="warp" />
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="3" />
+    </filter>
+    <!-- Wobble plus grain: ink that skips where the brush runs dry. -->
+    <filter id="heron-dry" x="-5%" y="-10%" width="110%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="5" result="warp" />
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="5" result="shape" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.9 0.25" numOctaves="2" seed="11" result="grain" />
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.95" result="mask" />
+      <feComposite in="shape" in2="mask" operator="in" />
+    </filter>
+    <linearGradient id="heron-wash" x1="0" x2="1" y1="0.2" y2="0">
+      <stop offset="0" stop-color={ink} stop-opacity="0.18" />
+      <stop offset="0.55" stop-color={ink} stop-opacity="0.55" />
+      <stop offset="1" stop-color={ink} stop-opacity="0.8" />
+    </linearGradient>
+  </defs>
+
+  <!-- ground and reeds -->
+  <g filter="url(#heron-dry)" fill={ink}>
+    <path d="M44,320 C150,314 330,313 486,317 C420,321 330,323 240,323 C160,323 90,322 44,320 Z" opacity="0.6" />
+  </g>
+  <g filter="url(#heron-edge)" fill={ink} opacity="0.6">
+    <path d="M60,320 C58,296 53,277 43,258 C55,276 61,296 63,320 Z" />
+    <path d="M68,320 C70,293 77,274 90,261 C80,276 73,294 71,320 Z" />
+    <path d="M77,320 C77,303 74,290 68,279 C76,290 79,303 79,320 Z" />
+    <path d="M472,318 C473,303 476,292 483,282 C478,293 475,304 474,318 Z" />
+  </g>
+
+  <!-- bowl -->
+  <g filter="url(#heron-dry)">
+    <path d="M303,262 C306,290 336,302 375,302 C414,302 444,290 447,262 Z" fill="#a9824a" opacity="0.3" />
+    {!dry && <ellipse cx="375" cy="263.5" rx="64" ry="5.8" fill="#245f86" opacity="0.45" />}
+  </g>
+  <g filter="url(#heron-edge)" fill={ink}>
+    <path d="M302,261 C305,291 336,304 375,304 C414,304 445,291 448,261 C442,287 412,299 375,299 C338,299 308,287 302,261 Z" />
+    <path d="M303,262 C320,254 350,252 375,252 C400,252 430,254 447,262 C430,257 402,255.5 375,255.5 C348,255.5 320,257 303,262 Z" />
+    <path d="M303,262 C320,269 350,271 375,271 C400,271 430,269 447,262 C430,266 400,268 375,268 C350,268 320,266 303,262 Z" opacity="0.8" />
+    <path d="M357,302 L352,318 L398,318 L393,302 L390,302 L394,315 L356,315 L360,302 Z" />
+  </g>
+  {
+    dry && (
+      <path
+        d="M332,266 C350,268 364,264 378,268 M392,265 C404,268 414,266 421,267"
+        stroke={ink}
+        stroke-width="1"
+        fill="none"
+        opacity="0.4"
+      />
+    )
+  }
+
+  <!-- legs -->
+  <g filter="url(#heron-edge)" fill={ink}>
+    <path d="M193,230 L197.5,230 L200.5,276 L193,318 L190.5,318 L197,276 Z" />
+    <path d="M210,230 L214,230 L211,276 L217.5,318 L215,318 L208,276 Z" />
+    <path d="M191,317 L175,320 L191,319.5 L202,322 Z M216,317 L232,320 L216,319.5 L205,322 Z" />
+  </g>
+
+  <!-- body: a pale dry-brush wash, then the dark wing and primaries -->
+  <g filter="url(#heron-dry)">
+    <path
+      d="M104,214 C128,192 160,172 200,166 C224,163 244,170 250,186 C254,204 238,228 206,236 C172,244 132,236 104,214 Z"
+      fill="url(#heron-wash)"
+    />
+  </g>
+  <g filter="url(#heron-edge)" fill={ink}>
+    <path d="M124,213 C156,192 200,180 247,188 C204,190 164,202 124,221 Z" />
+    <path d="M104,214 C95,221 84,231 70,244 C88,234 102,228 120,222 Z" opacity="0.92" />
+    <path d="M200,166 C224,163 244,170 250,186 C252,194 249,203 244,211 C246,198 242,184 228,176 C220,171 210,168 200,166 Z" opacity="0.7" />
+
+    <!-- neck: thick at the shoulder, thin at the head -->
+    <path
+      d="M232,176 C236,158 240,140 246,128 C254,111 266,100 283,99 C300,98 312,108 316,124 C318,131 319,137 320,142 L314,145 C310,132 300,111 283,108 C266,106 254,124 250,140 C247,155 246,168 244,180 Z"
+    />
+    <!-- breast plumes -->
+    <path d="M248,178 C252,190 254,202 252,214 C251,202 249,191 245,182 Z" opacity="0.75" />
+    <path d="M244,182 C246,193 246,203 242,213 C242,203 242,194 241,185 Z" opacity="0.6" />
+
+    <!-- head into bill, and the crest streaming back -->
+    <path d="M312,141 C315,137 322,138 324,144 C325,148 325,152 324,156 L340,226 L316,157 C313,152 311,146 312,141 Z" />
+    <path d="M313,141 C303,135 292,133 276,136 C291,135 302,138 312,145 Z" />
+  </g>
+  <circle cx="318.6" cy="145.2" r="1.1" fill="#f4eee1" />
+
+  {!dry && <path d="M341,234 C343.4,238.5 345,241.5 345,244 A4,4 0 0 1 337,244 C337,241.5 338.6,238.5 341,234 Z" fill="#245f86" />}
+</svg>
+
+<style>
+  .heron {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

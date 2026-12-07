@@ -1,0 +1,30 @@
+---
+import Base from "../layouts/Base.astro";
+import Heron from "../components/Heron.astro";
+import { loadChangelog } from "../lib/changelog";
+
+const [latest] = await loadChangelog();
+---
+
+<Base title="Page not found · Kelou" description="There is no page at this address." version={latest.version}>
+  <section class="wrap lost">
+    <Heron dry label="Ink drawing of the heron bending over its bowl. The bowl is dry." />
+    <h1>404</h1>
+    <p>There's no page here. The heron checked the bowl, and it's dry too.</p>
+    <a class="button" href="/">Back to the home page</a>
+  </section>
+</Base>
+
+<style>
+  .lost {
+    padding-top: 40px;
+    text-align: center;
+  }
+  .lost :global(.heron) {
+    max-width: 560px;
+    margin: 0 auto 24px;
+  }
+  .lost p {
+    margin: 12px 0 28px;
+  }
+</style>

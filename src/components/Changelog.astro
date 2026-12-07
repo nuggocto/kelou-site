@@ -1,0 +1,120 @@
+---
+import { formatDate, REPO, type Release } from "../lib/changelog";
+
+interface Props {
+  releases: Release[];
+}
+
+const { releases } = Astro.props;
+const recent = releases.slice(0, 3);
+const older = releases.slice(3);
+---
+
+<ol class="releases">
+  {
+    recent.map((r) => (
+      <li class="release">
+        <div class="meta">
+          <a class="version" href={`${REPO}/releases/tag/v${r.version}`}>{r.version}</a>
+          <time class="small soft" datetime={r.date}>{formatDate(r.date)}</time>
+        </div>
+        <div class="notes">
+          {r.summary.map((p) => <p set:html={p} />)}
+          {r.items.length > 0 && <ul>{r.items.map((i) => <li set:html={i} />)}</ul>}
+        </div>
+      </li>
+    ))
+  }
+</ol>
+
+{
+  older.length > 0 && (
+    <details class="older">
+      <summary>Older releases ({older.length})</summary>
+      <ol class="releases">
+        {older.map((r) => (
+          <li class="release">
+            <div class="meta">
+              <a class="version" href={`${REPO}/releases/tag/v${r.version}`}>{r.version}</a>
+              <time class="small soft" datetime={r.date}>{formatDate(r.date)}</time>
+            </div>
+            <div class="notes">
+              {r.summary.map((p) => <p set:html={p} />)}
+              {r.items.length > 0 && <ul>{r.items.map((i) => <li set:html={i} />)}</ul>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </details>
+  )
+}
+
+<style>
+  .releases {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .release {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    gap: 8px 24px;
+    padding: 24px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .meta {
+    display: flex;
+    flex-direction: column;
+  }
+  .version {
+    font-family: var(--mono);
+    font-size: var(--body);
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .version:hover {
+    color: var(--drop);
+    text-decoration: underline;
+  }
+  .notes p + p,
+  .notes p + ul {
+    margin-top: 10px;
+  }
+  .notes ul {
+    list-style: disc;
+    padding-left: 1.1em;
+  }
+  .notes li + li {
+    margin-top: 6px;
+  }
+  .notes li::marker {
+    color: var(--drop);
+  }
+  .older {
+    border-top: 1px solid var(--rule);
+  }
+  .older summary {
+    padding: 18px 0;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--drop);
+  }
+  .older summary::marker {
+    color: var(--ink-soft);
+  }
+  .older .release:first-child {
+    border-top: 0;
+    padding-top: 6px;
+  }
+  @media (max-width: 640px) {
+    .release {
+      grid-template-columns: 1fr;
+    }
+    .meta {
+      flex-direction: row;
+      align-items: baseline;
+      gap: 12px;
+    }
+  }
+</style>
