@@ -15,7 +15,7 @@ const version = releases[0].version;
 
 <Base
   title="Kelou, a Pomodoro timer for the Linux terminal"
-  description="Pick a task in the terminal, write down where to start, and close the window. Waybar keeps showing the task and the time left."
+  description="Pick a task in the terminal and press Space to start. Close the window and follow the countdown in Waybar or Omarchy Shell."
   version={version}
 >
   <div class="wrap">
@@ -24,7 +24,7 @@ const version = releases[0].version;
         <h1 id="name">Kelou<Seal height={58} /></h1>
         <p class="lede">
           A Pomodoro timer for the Linux terminal.
-          Pick a task, close the window, and keep the countdown in your status bar.
+          Pick a task and press Space to start. Close the window and follow the countdown in your status bar.
         </p>
         <div class="actions">
           <a class="button primary" href="#install">
@@ -68,13 +68,13 @@ const version = releases[0].version;
     <section class="section preview" aria-label="Kelou preview">
       <div class="description">
         <h2>In the terminal</h2>
-        <p>Press <kbd>Space</kbd> to focus or pause, and <kbd>b</kbd> for a break. The heron drinks as you work, one drop for each passing minute.</p>
+        <p>Press <kbd>Space</kbd> to start, pause, or resume focus. When time’s up, press <kbd>b</kbd> for a break. The drops track your progress as the heron drinks.</p>
         <p>Kelou uses your terminal’s colours and respects <code>NO_COLOR</code>.</p>
       </div>
       <Terminal label="A focus session for Write the import example. The timer shows 24 minutes and 52 seconds left. The task note, Todo list, heron and keyboard shortcuts are all visible." />
       <div class="description">
         <h2>In your status bar</h2>
-        <p>In Waybar, hover to read your note, click to open Kelou, or right-click to pause.</p>
+        <p>In Waybar, hover to read your latest note, click to open Kelou, or right-click to pause or resume.</p>
       </div>
       <Bar />
     </section>
