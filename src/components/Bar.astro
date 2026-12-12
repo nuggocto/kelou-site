@@ -24,7 +24,7 @@ const date = top.split("\n")[0].trim().replace(/^kelou\s+/, "");
 
 <div class="bar-scene" role="img" aria-label={`Waybar showing "${text}", with a tooltip that reads "${title}" and "${note}".`}>
   <div class="bar">
-    <span class="workspaces"><b>1</b> 2 3</span>
+    <span class="workspaces" aria-hidden="true"><i></i><i></i><i></i></span>
     <span class="centre">
       <span>{date} {clock}</span>
       <span class="kelou">{text}</span>
@@ -40,62 +40,43 @@ const date = top.split("\n")[0].trim().replace(/^kelou\s+/, "");
 <style>
   .bar-scene {
     font-family: var(--mono);
-    font-size: var(--small);
     line-height: 1.5;
+    container-type: inline-size;
   }
   .bar {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
+    display: flex;
     align-items: center;
-    gap: 16px;
-    padding: 5px 14px;
-    border-radius: 6px;
-    background: var(--ink);
-    color: #e9e2d2;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
   }
-  .workspaces {
-    color: #8f877a;
-  }
-  .workspaces b {
-    color: #e9e2d2;
-    font-weight: 400;
-  }
-  .centre {
+  .workspaces, .centre {
     display: flex;
-    gap: 20px;
-    white-space: nowrap;
+    gap: 6px;
   }
-  .kelou {
-    color: #e5806f;
+  .workspaces i {
+    width: 8px;
+    height: 8px;
+    border: 1px solid var(--soft);
+    border-radius: 100%;
   }
-  .tray {
-    justify-self: end;
-    color: #8f877a;
-  }
+  .workspaces i:first-child { background: currentColor; }
+  .centre { gap: 20px; }
+  .kelou { color: var(--red); }
   .tooltip {
-    display: flex;
-    flex-direction: column;
-    width: max-content;
-    max-width: 100%;
-    margin: 8px 0 0 auto;
-    margin-right: max(0px, calc(50% - 250px));
-    padding: 8px 12px;
-    border: 1px solid var(--ink);
-    border-radius: 4px;
-    background: var(--paper-light);
+    width: fit-content;
+    margin: 10px max(0px, calc(50% - 280px)) 0 auto;
+    padding: 10px 16px;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
   }
-  @media (max-width: 640px) {
-    .workspaces,
-    .tray,
-    .centre > span:first-child {
-      display: none;
-    }
-    .bar {
-      grid-template-columns: 1fr;
-      justify-items: center;
-    }
-    .tooltip {
-      margin-inline: auto;
-    }
+  .tooltip span { display: block; }
+  .tooltip span + span { color: var(--soft); }
+  @container (max-width: 610px) {
+    .workspaces, .tray, .centre > span:first-child { display: none; }
+    .bar { justify-content: center; text-align: center; }
+    .tooltip { margin-inline: auto; }
   }
 </style>

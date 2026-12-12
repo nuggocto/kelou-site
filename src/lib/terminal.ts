@@ -11,8 +11,8 @@ export interface Capture {
   waybar: { text: string; tooltip: string; class: string[] };
 }
 
-export const CELL_W = 8.4; // 0.6em at 14px, the advance of JetBrains Mono
-export const CELL_H = 18;
+export const CELL_W = 9; // JetBrains Mono advances 0.6em at the 15px body size
+export const CELL_H = 20;
 
 // A light terminal theme in the page's ink colours.
 const COLOURS: Record<string, string> = {
@@ -137,7 +137,7 @@ export function layout(capture: Capture): { shapes: Shape[]; runs: TextRun[] } {
     row.forEach(([ch, fg, bold, dim], col) => {
       const x = col * CELL_W;
       const fill = colour(fg);
-      const opacity = dim ? 0.5 : 1;
+      const opacity = dim ? 0.65 : 1;
       const box = BOX[ch];
       const block = BLOCKS[ch];
       if (box || block || ARCS.has(ch)) {
@@ -152,7 +152,7 @@ export function layout(capture: Capture): { shapes: Shape[]; runs: TextRun[] } {
         return;
       }
       if (run && (run.fill !== fill || run.bold !== !!bold || run.opacity !== opacity)) flush();
-      if (!run) run = { x: "", xs: [], y: y + 13.5, text: "", fill, bold: !!bold, opacity };
+      if (!run) run = { x: "", xs: [], y: y + 15, text: "", fill, bold: !!bold, opacity };
       run.xs.push(x);
       run.text += ch;
     });

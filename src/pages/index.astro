@@ -1,6 +1,8 @@
 ---
 import Base from "../layouts/Base.astro";
-import Heron from "../components/Heron.astro";
+import Demo from "../components/Demo.astro";
+import Ripple from "../components/Ripple.astro";
+import Seal from "../components/Seal.astro";
 import Terminal from "../components/Terminal.astro";
 import Bar from "../components/Bar.astro";
 import Command from "../components/Command.astro";
@@ -16,139 +18,216 @@ const version = releases[0].version;
   description="Pick a task in the terminal, write down where to start, and close the window. Waybar keeps showing the task and the time left."
   version={version}
 >
-  <section class="wrap hero">
-    <Heron label="Ink drawing of a heron bending over a brass bowl of water, with one drop falling from its beak." />
-    <h1>Kelou</h1>
-    <p class="lede">
-      A Pomodoro timer for the Linux terminal. Pick a task, write down where to start, and close the window. Waybar
-      keeps showing the task and the time left on every workspace.
-    </p>
-    <div class="actions">
-      <a class="button primary" href="#install">Install {version}</a>
-      <a class="button" href={REPO}>Source on GitHub</a>
-    </div>
-    <p class="small soft">For x86_64 Linux. Free and open source.</p>
-  </section>
-
-  <section class="wrap block" aria-labelledby="looks">
-    <h2 id="looks">How it looks</h2>
-    <figure>
-      <Terminal label="The Kelou TUI during a focus interval. The card shows the time left on the task Write the import example and its note, Start from the import example in the README. Below it, a Todo list and a small heron drinking from its bowl." />
-      <figcaption class="small soft">A focus interval at 80×24. The heron below the card drinks while you work.</figcaption>
-    </figure>
-    <figure>
-      <Bar />
-      <figcaption class="small soft">The same task in Waybar. Hover over it to read the note.</figcaption>
-    </figure>
-  </section>
-
-  <section class="wrap block" aria-labelledby="does">
-    <h2 id="does">What it does</h2>
-    <ul class="facts">
-      <li>One task is Current, with a note saying where to start.</li>
-      <li>
-        The deadline lives in a SQLite file, not in the window. Close the terminal and the timer keeps counting, through
-        suspend and reboot.
-      </li>
-      <li>Waybar and Omarchy Shell show the task and the time left. Click to open Kelou, right-click to pause.</li>
-      <li>Todo, Done today and History hold the rest of your tasks, each with its notes.</li>
-      <li>Everything stays in one file on your machine. No account, no network.</li>
-      <li>It uses your terminal's colours and honours <code>NO_COLOR</code>.</li>
-    </ul>
-  </section>
-
-  <section class="wrap block" id="install" aria-labelledby="install-title">
-    <h2 id="install-title">Install</h2>
-    <div class="steps">
-      <div>
-        <h3>Any Linux distribution</h3>
-        <p class="soft">
-          Downloads the x86_64 release, checks its SHA-256 and puts <code>kelou</code> in <code>~/.local/bin</code>. Needs
-          glibc 2.35 or newer and SQLite. <a href="/install.sh">Read the script</a>.
+  <div class="wrap">
+    <section class="hero" aria-labelledby="name">
+      <div class="intro">
+        <h1 id="name">Kelou<Seal height={58} /></h1>
+        <p class="lede">
+          A Pomodoro timer for the Linux terminal.
+          Pick a task, close the window, and keep the countdown in your status bar.
         </p>
-        <Command code="curl -fsSL https://kelou.org/install.sh | sh" label="the install script command" />
+        <div class="actions">
+          <a class="button primary" href="#install">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+            </svg>
+            Install Kelou
+          </a>
+          <Demo />
+        </div>
       </div>
-      <div>
-        <h3>Arch Linux</h3>
-        <p class="soft">From the AUR, with <code>yay</code> or <code>paru</code>.</p>
-        <Command code="yay -S kelou-bin" label="the Arch install command" />
+      <div class="painting">
+        <img src="/heron.webp" width="1536" height="1024" fetchpriority="high" alt="An ink-painted heron bends over a water clock under a vermilion sun." />
+        <svg viewBox="0 0 1536 1024" aria-hidden="true">
+          <path class="drop" d="M261 729q-10 14-10 21a10 10 0 0 0 20 0q0-7-10-21" fill="var(--ink)" />
+          <ellipse class="wave" cx="261" cy="796" rx="80" ry="10" stroke="var(--ink)" stroke-width="3" fill="none" />
+        </svg>
       </div>
-      <div>
-        <h3>Nix</h3>
-        <p class="soft">With flakes enabled.</p>
-        <Command code="nix profile install github:nuggocto/kelou" label="the Nix install command" />
-      </div>
-    </div>
-    <p>
-      Then run <code>kelou</code>. To put the timer in your bar, copy the Waybar or Omarchy Shell module from the <a
-        href={`${REPO}#bar`}>README</a
-      >.
-    </p>
-    <p class="after">
-      To install by hand, download the tarball and its checksum from the <a href={`${REPO}/releases/latest`}
-        >latest release</a
-      > and follow the <a href={`${REPO}#release-binary-x86_64-linux`}>README steps</a>.
-    </p>
-  </section>
+    </section>
 
-  <section class="wrap block" id="changelog" aria-labelledby="changelog-title">
-    <h2 id="changelog-title">Changelog</h2>
-    <Changelog releases={releases} />
-  </section>
+    <Ripple />
+
+    <section id="features" aria-label="Features">
+      <article>
+        <div class="spot focus"></div>
+        <h2>One task at a time</h2>
+        <p>Choose a task and jot down where to start. Your other tasks can wait in Todo.</p>
+      </article>
+      <article>
+        <div class="spot terminal"></div>
+        <h2>Close the terminal</h2>
+        <p>Your timer keeps running, even through sleep or a reboot. Follow it in Waybar or Omarchy Shell.</p>
+      </article>
+      <article>
+        <div class="spot scroll"></div>
+        <h2>Yours to keep</h2>
+        <p>Tasks, notes, and history live in one SQLite file on your machine. No account or network required.</p>
+      </article>
+    </section>
+
+    <section class="section preview" aria-label="Kelou preview">
+      <div class="description">
+        <h2>In the terminal</h2>
+        <p>Press <kbd>Space</kbd> to focus or pause, and <kbd>b</kbd> for a break. The heron drinks as you work, one drop for each passing minute.</p>
+        <p>Kelou uses your terminal’s colours and respects <code>NO_COLOR</code>.</p>
+      </div>
+      <Terminal label="A focus session for Write the import example. The timer shows 24 minutes and 52 seconds left. The task note, Todo list, heron and keyboard shortcuts are all visible." />
+      <div class="description">
+        <h2>In your status bar</h2>
+        <p>In Waybar, hover to read your note, click to open Kelou, or right-click to pause.</p>
+      </div>
+      <Bar />
+    </section>
+
+    <section class="section" id="install" aria-labelledby="install-title">
+      <div class="description">
+        <h2 id="install-title">Install Kelou</h2>
+        <p>Free and open source for x86_64 Linux.</p>
+        <a href={`${REPO}/releases/latest`}>Download v{version}</a>
+        <a href={`${REPO}#release-binary-x86_64-linux`}>Manual installation</a>
+      </div>
+      <div class="steps">
+        <div>
+          <h3>Linux</h3>
+          <p>The <a href="/install.sh">install script</a> checks the release’s SHA-256 and copies <code>kelou</code> to <code>~/.local/bin</code>. Requires glibc 2.35 or newer and SQLite.</p>
+          <Command code="curl -fsSL https://kelou.org/install.sh | sh" label="the install script command" />
+        </div>
+        <div>
+          <h3>Arch Linux</h3>
+          <p>Install from the AUR with <code>yay</code> or <code>paru</code>.</p>
+          <Command code="yay -S kelou-bin" label="the Arch install command" />
+        </div>
+        <div>
+          <h3>Nix</h3>
+          <p>Enable flakes first.</p>
+          <Command code="nix profile install github:nuggocto/kelou" label="the Nix install command" />
+        </div>
+        <p>Run <code>kelou</code> to start. To see the timer on every workspace, copy the <a href={`${REPO}#bar`}>Waybar or Omarchy Shell module</a> into your configuration.</p>
+      </div>
+    </section>
+
+    <section class="section" id="changelog" aria-labelledby="changelog-title">
+      <div class="description">
+        <h2 id="changelog-title">Changelog</h2>
+        <a href={`${REPO}/releases`}>Releases on GitHub</a>
+      </div>
+      <Changelog releases={releases} />
+    </section>
+  </div>
 </Base>
 
 <style>
   .hero {
-    padding-top: 40px;
+    display: grid;
+    grid-template-columns: 43% 57%;
+    align-items: center;
+    padding: clamp(60px, 6vw, 88px) 0 clamp(56px, 5vw, 76px);
   }
-  .hero :global(.heron) {
-    margin-bottom: 24px;
+  h1 {
+    display: flex;
+    align-items: center;
+    gap: .16em;
+    margin-left: -.04em;
+  }
+  h1 :global(svg) {
+    width: auto;
+    height: .39em;
+    transform: translateY(-12%) rotate(3deg);
   }
   .lede {
-    margin-top: 16px;
-    max-width: 36rem;
+    max-width: min(19em, 95%);
+    margin: 22px 0 34px;
+    font-size: var(--heading);
+    letter-spacing: -.025em;
+    line-height: 1.5;
+    color: #393936;
+    text-wrap: pretty;
   }
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin: 28px 0 12px;
+  .actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .painting { position: relative; width: 104%; }
+  .painting img, .painting svg {
+    display: block;
+    width: 100%;
+    height: auto;
   }
-  .block {
-    margin-top: 88px;
+  .painting img, .spot { filter: brightness(1.015); }
+  .painting svg { position: absolute; inset: 0; }
+  .wave { opacity: 0; transform-origin: 261px 796px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .drop { animation: drip 5s ease-in infinite; }
+    .wave { animation: spread 5s ease-out infinite; }
   }
-  .block > h2 {
-    margin-bottom: 20px;
+  @keyframes drip {
+    0%, 62% { transform: translateY(0); }
+    69% { transform: translateY(42px); opacity: 1; }
+    70%, 84% { opacity: 0; }
+    85% { transform: translateY(-6px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
   }
-  figure + figure {
-    margin-top: 36px;
+  @keyframes spread {
+    0%, 68% { transform: scale(.1); opacity: 0; }
+    70% { opacity: .8; }
+    88%, 100% { transform: scale(1.45); opacity: 0; }
   }
-  figcaption {
-    margin-top: 10px;
+  #features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5%;
+    text-align: center;
+    margin: 44px 0 80px;
   }
-  .facts {
-    padding-left: 1.1em;
-    max-width: 38rem;
+  article p {
+    margin: 10px auto 0;
+    max-width: 20em;
+    color: var(--soft);
+    text-wrap: pretty;
   }
-  .facts li + li {
-    margin-top: 10px;
+  .spot {
+    width: 108px;
+    height: 84px;
+    background: url('/vignettes.webp') center / 300% auto no-repeat;
+    margin: 0 auto 16px;
   }
-  .facts li::marker {
-    color: var(--drop);
+  .focus { background-position: left center; }
+  .scroll { background-position: right center; }
+  .section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: start;
+    gap: 56px 8%;
+    padding: 68px 0;
+    border-top: 1px solid var(--rule);
   }
-  .steps {
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
-    margin-bottom: 32px;
-  }
-  .steps h3 {
-    margin-bottom: 2px;
-  }
-  .steps p {
-    margin-bottom: 10px;
-  }
-  .after {
+  .section:last-child { padding-bottom: 0; }
+  .description p, .steps div p {
     margin-top: 12px;
+    color: var(--soft);
+  }
+  .description a { display: block; width: fit-content; margin-top: 12px; }
+  .steps { display: grid; gap: 32px; grid-template-columns: minmax(0, 1fr); }
+  .steps div p { margin: 6px 0 14px; }
+  @media (max-width: 1040px) {
+    .hero :global(.button) { padding-inline: 16px; }
+    .section { column-gap: 5%; }
+  }
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 48% 52%; }
+    .section { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 44px 0; }
+    .preview .description:not(:first-child) { margin-top: 20px; }
+    .description a { display: inline-block; margin-right: 20px; }
+  }
+  @media (max-width: 740px) {
+    .hero { display: flex; flex-direction: column; padding: 40px 0 24px; gap: 40px; }
+    .intro { text-align: center; }
+    h1, .actions { justify-content: center; }
+    .lede { max-width: 22em; margin: 16px auto 24px; text-wrap: balance; }
+    .painting { width: min(100%, 500px); }
+    #features { grid-template-columns: 1fr; gap: 32px; margin: 28px 0 44px; }
+    .spot { margin-bottom: 8px; }
+    article p { max-width: 24em; }
+  }
+  @media (max-width: 380px) {
+    .actions { gap: 8px; }
+    .hero :global(.button) { padding-inline: 10px; gap: 6px; }
   }
 </style>

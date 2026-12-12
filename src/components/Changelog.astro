@@ -3,118 +3,63 @@ import { formatDate, REPO, type Release } from "../lib/changelog";
 
 interface Props {
   releases: Release[];
+  archive?: boolean;
 }
 
-const { releases } = Astro.props;
-const recent = releases.slice(0, 3);
-const older = releases.slice(3);
+const { releases, archive = false } = Astro.props;
+const visible = archive ? releases : releases.slice(0, 3);
 ---
 
-<ol class="releases">
-  {
-    recent.map((r) => (
-      <li class="release">
-        <div class="meta">
-          <a class="version" href={`${REPO}/releases/tag/v${r.version}`}>{r.version}</a>
-          <time class="small soft" datetime={r.date}>{formatDate(r.date)}</time>
-        </div>
-        <div class="notes">
-          {r.summary.map((p) => <p set:html={p} />)}
-          {r.items.length > 0 && <ul>{r.items.map((i) => <li set:html={i} />)}</ul>}
-        </div>
-      </li>
-    ))
-  }
-</ol>
-
-{
-  older.length > 0 && (
-    <details class="older">
-      <summary>Older releases ({older.length})</summary>
-      <ol class="releases">
-        {older.map((r) => (
-          <li class="release">
-            <div class="meta">
-              <a class="version" href={`${REPO}/releases/tag/v${r.version}`}>{r.version}</a>
-              <time class="small soft" datetime={r.date}>{formatDate(r.date)}</time>
-            </div>
-            <div class="notes">
-              {r.summary.map((p) => <p set:html={p} />)}
-              {r.items.length > 0 && <ul>{r.items.map((i) => <li set:html={i} />)}</ul>}
-            </div>
-          </li>
-        ))}
-      </ol>
+<div class="releases">
+  {visible.map((release, index) => (
+    <details open={!archive && index === 0}>
+      <summary>
+        <strong>v{release.version}</strong>
+        <time class="soft" datetime={release.date}>{formatDate(release.date)}</time>
+      </summary>
+      <div class="notes">
+        {release.summary.map((p) => <p set:html={p} />)}
+        {release.items.length > 0 && <ul>{release.items.map((item) => <li set:html={item} />)}</ul>}
+        <a href={`${REPO}/releases/tag/v${release.version}`}>View release</a>
+      </div>
     </details>
-  )
-}
+  ))}
+  {!archive && releases.length > 3 && (
+    <details>
+      <summary>Older releases</summary>
+      <Astro.self archive releases={releases.slice(3)} />
+    </details>
+  )}
+</div>
 
 <style>
-  .releases {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .release {
-    display: grid;
-    grid-template-columns: 9rem 1fr;
-    gap: 8px 24px;
-    padding: 24px 0;
-    border-top: 1px solid var(--rule);
-  }
-  .meta {
+  details + details { border-top: 1px solid var(--rule); }
+  summary {
     display: flex;
-    flex-direction: column;
-  }
-  .version {
-    font-family: var(--mono);
-    font-size: var(--body);
-    font-weight: 600;
-    color: var(--ink);
-    text-decoration: none;
-  }
-  .version:hover {
-    color: var(--drop);
-    text-decoration: underline;
-  }
-  .notes p + p,
-  .notes p + ul {
-    margin-top: 10px;
-  }
-  .notes ul {
-    list-style: disc;
-    padding-left: 1.1em;
-  }
-  .notes li + li {
-    margin-top: 6px;
-  }
-  .notes li::marker {
-    color: var(--drop);
-  }
-  .older {
-    border-top: 1px solid var(--rule);
-  }
-  .older summary {
+    align-items: baseline;
+    gap: 16px;
     padding: 18px 0;
-    cursor: pointer;
     font-weight: 600;
-    color: var(--drop);
+    list-style: none;
   }
-  .older summary::marker {
-    color: var(--ink-soft);
+  details:first-child > summary { padding-top: 0; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "";
+    width: 9px;
+    height: 9px;
+    margin: 0 6px 3px auto;
+    border-right: 1.5px solid;
+    border-bottom: 1.5px solid;
+    transform: rotate(45deg);
   }
-  .older .release:first-child {
-    border-top: 0;
-    padding-top: 6px;
-  }
-  @media (max-width: 640px) {
-    .release {
-      grid-template-columns: 1fr;
-    }
-    .meta {
-      flex-direction: row;
-      align-items: baseline;
-      gap: 12px;
-    }
-  }
+  details[open] > summary::after { transform: translateY(3px) rotate(225deg); }
+  strong { font-family: var(--mono); font-weight: 600; }
+  time { font-weight: 400; }
+  .notes { padding-bottom: 24px; overflow-wrap: anywhere; }
+  .notes ul { padding-left: 1.25em; color: var(--soft); }
+  .notes > * + * { margin-top: 14px; }
+  .notes a { display: inline-block; }
+  li + li { margin-top: 6px; }
+  li::marker { color: var(--red); }
 </style>

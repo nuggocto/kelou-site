@@ -3,33 +3,51 @@
 Run `bun run build` first. Needs Firefox (headless) on PATH.
 Usage: python scripts/make-og.py
 """
-import os, re, shutil, subprocess, tempfile
+import re
+import subprocess
+import tempfile
+from base64 import b64encode
+from pathlib import Path
 
-root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-html = open(os.path.join(root, "dist", "index.html"), encoding="utf-8").read()
-heron = re.search(r'<svg class="heron".*?</svg>', html, re.S).group(0)
+root = Path(__file__).resolve().parents[1]
+html = (root / "dist/index.html").read_text(encoding="utf-8")
 seal = re.search(r'<svg[^>]*aria-label="刻漏".*?</svg>', html, re.S).group(0)
-seal = re.sub(r'width="\d+" height="\d+"', 'width="52" height="96"', seal, count=1)
-font = os.path.join(root, "node_modules/@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2")
+fonts = root / "node_modules/@fontsource-variable"
 
+
+def data_url(path, mime):
+    return f"data:{mime};base64,{b64encode(path.read_bytes()).decode('ascii')}"
+
+
+serif = data_url(fonts / "source-serif-4/files/source-serif-4-latin-standard-normal.woff2", "font/woff2")
+sans = data_url(fonts / "dm-sans/files/dm-sans-latin-wght-normal.woff2", "font/woff2")
+heron = data_url(root / "public/heron.webp", "image/webp")
+painting = re.search(r'<div class="painting".*?</div>', html, re.S).group(0)
+painting = painting.replace("/heron.webp", heron)
 page = f"""<!doctype html><html><head><meta charset="utf-8"><style>
-@font-face {{ font-family: "S"; src: url("file://{font}") format("woff2"); font-weight: 200 900; }}
-html, body {{ margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #f4eee1; color: #1d1b19; font-family: "S", serif; }}
-.wrap {{ display: grid; grid-template-columns: 1fr 640px; align-items: center; gap: 24px; height: 630px; padding: 0 56px 0 72px; box-sizing: border-box; }}
-h1 {{ font-size: 88px; font-weight: 600; line-height: 1; margin: 24px 0 12px; }}
-p {{ font-size: 34px; line-height: 1.3; margin: 0; color: #5d574e; }}
-svg.heron {{ display: block; width: 640px; height: auto; }}
-</style></head><body><div class="wrap"><div>{seal}<h1>Kelou</h1><p>A Pomodoro timer for the Linux terminal</p></div>{heron}</div></body></html>"""
+@font-face {{ font-family: "Serif"; src: url("{serif}"); font-weight: 200 900; }}
+@font-face {{ font-family: "Sans"; src: url("{sans}"); font-weight: 100 1000; }}
+body {{ margin: 0 56px 0 72px; height: 630px; display: grid; grid-template-columns: 1fr 640px;
+        align-items: center; gap: 24px; color: #191918; }}
+h1 {{ display: flex; align-items: center; gap: .16em; margin: 0 0 24px -.04em;
+      font: 500 152px/1 "Serif"; font-variation-settings: "opsz" 60; letter-spacing: -.07em; }}
+h1 svg {{ height: .39em; width: auto; transform: translateY(-12%) rotate(3deg); }}
+p {{ font: 30px/1.35 "Sans"; letter-spacing: -.025em; margin: 0; color: #393936; }}
+img {{ display: block; width: 100%; height: auto; filter: brightness(1.015); }}
+.painting {{ position: relative; --ink: #191918; }}
+.painting svg {{ position: absolute; inset: 0; width: 100%; }}
+.wave {{ display: none; }}
+</style></head><body><div><h1>Kelou{seal}</h1><p>A Pomodoro timer for the Linux terminal.</p></div>
+{painting}</body></html>"""
 
-work = tempfile.mkdtemp(prefix="kelou-og-")
-try:
-    src = os.path.join(work, "og.html")
-    open(src, "w", encoding="utf-8").write(page)
-    profile = os.path.join(work, "profile")
-    os.mkdir(profile)
-    subprocess.run(["firefox", "--headless", "--no-remote", "--profile", profile, "--window-size=1200,630",
-                    "--screenshot", os.path.join(root, "public", "og.png"), "file://" + src],
-                   check=True, timeout=60, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-finally:
-    shutil.rmtree(work, ignore_errors=True)
+with tempfile.TemporaryDirectory(prefix="kelou-og-") as work:
+    src = Path(work) / "og.html"
+    src.write_text(page, encoding="utf-8")
+    profile = Path(work) / "profile"
+    profile.mkdir()
+    subprocess.run(
+        ["firefox", "--headless", "--no-remote", "--profile", profile, "--window-size=1200,630",
+         "--screenshot", root / "public/og.png", src.as_uri()],
+        check=True, timeout=60, stdout=subprocess.DEVNULL,
+    )
 print("wrote public/og.png")

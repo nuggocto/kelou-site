@@ -1,0 +1,56 @@
+<a class="button" href="/demo.mp4" data-demo>
+  <svg width="17" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+    <path d="M3.5 2 15 9 3.5 16Z"/>
+  </svg>
+  Watch demo
+</a>
+
+<dialog id="demo" aria-label="Kelou demo">
+  <form method="dialog">
+    <h2>Kelou in action</h2>
+    <button aria-label="Close demo" autofocus>
+      <svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="m3 3 14 14m0-14L3 17"/>
+      </svg>
+    </button>
+  </form>
+  <video src="/demo.mp4" aria-label="Terminal recording" controls playsinline muted width="920" height="600" preload="none"></video>
+  <p class="soft">Add tasks and a note, start a focus session, then quit. Run <code>kelou status</code> to see the timer still counting down.</p>
+</dialog>
+
+<script>
+  const trigger = document.querySelector<HTMLAnchorElement>("[data-demo]")!;
+  const dialog = document.querySelector<HTMLDialogElement>("#demo")!;
+  const video = dialog.querySelector("video")!;
+  trigger.addEventListener("click", (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    dialog.showModal();
+    video.play().catch(() => { /* Playback is still available via native controls. */ });
+  });
+  dialog.addEventListener("close", () => video.pause());
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+</script>
+
+<style>
+  dialog {
+    width: min(94%, 920px);
+    max-width: none;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    color: var(--ink);
+  }
+  dialog::backdrop { background: rgb(0 0 0 / 55%); }
+  form {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px 8px 20px;
+  }
+  button { display: grid; place-items: center; width: 44px; height: 44px; }
+  video { display: block; width: 100%; height: auto; max-height: 65dvh; }
+  p { padding: 16px 20px; }
+</style>

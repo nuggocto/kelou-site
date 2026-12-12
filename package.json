@@ -10,6 +10,7 @@
     "preview": "bunx --bun astro preview"
   },
   "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@fontsource-variable/source-serif-4": "^5.3.2",
     "astro": "^7.4.14"

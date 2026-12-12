@@ -14,37 +14,77 @@ const width = screen.cols * CELL_W + pad * 2;
 const height = screen.rows * CELL_H + pad * 2;
 ---
 
-<svg class="terminal" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label}>
-  <rect x="0.5" y="0.5" width={width - 1} height={height - 1} rx="8" fill="#fbf8f1" stroke="#d8cdb7" />
-  <g transform={`translate(${pad} ${pad})`}>
-    {
-      shapes.map((s) =>
-        s.stroke ? (
-          <path d={s.d} fill="none" stroke={s.stroke} stroke-width="1.2" opacity={s.opacity} />
-        ) : (
-          <path d={s.d} fill={s.fill} opacity={s.opacity} />
-        ),
-      )
-    }
-    {
-      runs.map((t) => (
-        <text x={t.x} y={t.y} fill={t.fill} opacity={t.opacity} font-weight={t.bold ? 700 : 400}>
-          {t.text}
-        </text>
-      ))
-    }
-  </g>
-</svg>
+<figure>
+  <div class="screen" id="screen">
+    <svg class="terminal" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label}>
+      <g transform={`translate(${pad} ${pad})`}>
+        {
+          shapes.map((s) =>
+            s.stroke ? (
+              <path d={s.d} fill="none" stroke={s.stroke} stroke-width="1.2" opacity={s.opacity} />
+            ) : (
+              <path d={s.d} fill={s.fill} opacity={s.opacity} />
+            ),
+          )
+        }
+        {
+          runs.map((t) => (
+            <text x={t.x} y={t.y} fill={t.fill} opacity={t.opacity} font-weight={t.bold ? 700 : 400}>
+              {t.text}
+            </text>
+          ))
+        }
+      </g>
+    </svg>
+  </div>
+  <button type="button" class="zoom" hidden aria-controls="screen" aria-expanded="false">
+    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+      <circle cx="8" cy="8" r="6" />
+      <path d="m12 12 6 6M5 8h6" />
+      <path class="plus" d="M8 5v6" />
+    </svg>
+    <span>Enlarge terminal</span>
+  </button>
+</figure>
+
+<script>
+  const zoom = document.querySelector<HTMLButtonElement>(".zoom")!;
+  zoom.hidden = false;
+  zoom.addEventListener("click", () => {
+    const enlarge = zoom.ariaExpanded !== "true";
+    zoom.ariaExpanded = String(enlarge);
+    zoom.querySelector("span")!.textContent = enlarge ? "Fit to width" : "Enlarge terminal";
+  });
+</script>
 
 <style>
+  figure { container-type: inline-size; }
+  .screen {
+    overflow-x: auto;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+  }
   .terminal {
     display: block;
     width: 100%;
     height: auto;
     font-family: var(--mono);
-    font-size: var(--small);
   }
   .terminal text {
     white-space: pre;
+  }
+  .zoom { display: none; }
+  @container (max-width: 650px) {
+    .zoom:not([hidden]) {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      margin-left: auto;
+      font-weight: 500;
+    }
+    .zoom[aria-expanded="true"] { color: var(--red); }
+    .zoom[aria-expanded="true"] .plus { display: none; }
+    .screen:has(+ [aria-expanded="true"]) .terminal { min-width: 748px; }
   }
 </style>
