@@ -1,53 +1,51 @@
 :root {
-  --ink: #191918;
-  --soft: #595955;
-  --rule: #dededa;
-  --red: #bd271b;
-  --serif: "Source Serif 4 Variable", Georgia, serif;
+  --paper: #fcf7e9;
+  --ink: #142f3c;
+  --soft: #465e65;
+  --rule: #142f3c40;
+  --orange: #f45a32;
+  --red: #b73615;
+  --serif: "Fraunces Variable", Georgia, serif;
   --sans: "DM Sans Variable", sans-serif;
-  --mono: "JetBrains Mono Variable", ui-monospace, monospace;
-  --body: 0.9375rem;
-  --heading: 1.375rem;
-  --display: clamp(6rem, 11vw, 10rem);
+  --mono: "JetBrains Mono Variable", monospace;
+  --body: .9375rem;
+  --heading: clamp(1.375rem, 1.94vw, 1.875rem);
+  --display: min(13.45vw, 14rem);
   color-scheme: light;
 }
 
-*, *::before, *::after {
-  box-sizing: border-box;
-}
+*, *::before, *::after { box-sizing: border-box; }
 
 html {
-  background: white;
+  background: var(--paper);
   color: var(--ink);
-  font: 400 100% / 1.65 var(--sans);
+  font: 450 100%/1.6 var(--sans);
   -webkit-text-size-adjust: 100%;
-  scroll-padding-top: 24px;
 }
 
-body, h1, h2, h3, p, ul, pre, figure {
-  margin: 0;
-}
+body, h1, h2, h3, p, ul, pre, figure { margin: 0; }
+body, button, code, pre, kbd, h3 { font-size: var(--body); }
 
-body, button, code, pre, kbd {
-  font-size: var(--body);
+h1, h2, .brand {
+  font: 650 var(--heading)/1.12 var(--serif);
+  font-variation-settings: "SOFT" 55, "WONK" 1, "opsz" 72;
+  letter-spacing: -.04em;
 }
 
 h1 {
-  font: 500 var(--display) / 1 var(--serif);
-  letter-spacing: -0.07em;
-  font-variation-settings: "opsz" 60;
-}
-
-h2, h3, .brand {
-  font: 600 var(--heading) / 1.25 var(--serif);
-  letter-spacing: -0.03em;
+  font-size: var(--display);
+  font-weight: 720;
+  font-variation-settings: "SOFT" 62, "WONK" 1, "opsz" 125;
+  line-height: .96;
+  letter-spacing: -.032em;
+  margin-left: -.035em;
 }
 
 a {
   color: inherit;
-  text-decoration-color: #aaa;
+  text-decoration-color: var(--rule);
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.22em;
+  text-underline-offset: .22em;
 }
 
 a:hover, button:hover, summary:hover {
@@ -55,66 +53,34 @@ a:hover, button:hover, summary:hover {
   text-decoration-color: currentColor;
 }
 
-:focus-visible {
-  outline: 2px solid var(--red);
-  outline-offset: 4px;
-}
-
-button, summary {
-  font-family: inherit;
-  color: inherit;
-  cursor: pointer;
-}
-
-button {
-  background: transparent;
-  padding: 0;
-  border: 0;
-}
-
-code, pre, kbd {
-  font-family: var(--mono);
-  overflow-wrap: anywhere;
-}
+:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+button, summary { color: inherit; cursor: pointer; }
+button { background: transparent; padding: 0; border: 0; font-family: inherit; }
+code, pre, kbd { font-family: var(--mono); overflow-wrap: anywhere; }
+::selection { background: #ffc690; color: var(--ink); }
 
 .wrap {
-  width: min(86%, 1160px);
+  width: min(84%, 1400px);
   margin-inline: auto;
 }
 
-.soft {
-  color: var(--soft);
-}
-
-.button {
-  display: inline-flex;
+.soft { color: var(--soft); }
+.button, .actions {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
-  min-height: 50px;
-  padding: 0 24px;
-  border: 1px solid #c6c6c3;
-  border-radius: 8px;
-  font-weight: 580;
+  font-weight: 650;
   text-decoration: none;
-  transition: border-color .2s, color .2s, background-color .2s;
 }
-
-.button:hover {
-  color: var(--ink);
-  border-color: var(--ink);
+.actions { gap: clamp(20px, 2.4vw, 40px); flex-wrap: wrap; }
+.button { gap: 10px; min-height: 52px; }
+.primary {
+  background: var(--orange);
+  color: #141d20;
+  border-radius: 100px;
+  padding: 0 26px;
+  gap: 14px;
 }
-
-.button.primary {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: white;
-}
-
-.button.primary:hover {
-  background: #383836;
-}
-
+.primary:hover { color: var(--paper); background: var(--ink); }
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -124,11 +90,20 @@ code, pre, kbd {
   white-space: nowrap;
 }
 
-@media (max-width: 900px) {
-  .wrap { width: 90%; }
-  :root { --heading: 1.25rem; }
+@media (max-width: 1000px) {
+  .wrap { width: 89%; }
+  .primary { padding-inline: 20px; }
 }
-
+@media (max-width: 760px) {
+  :root { --display: min(31vw, 9.5rem); }
+  .actions { justify-content: center; gap: 18px; }
+  .button { min-height: 46px; gap: 8px; }
+  .primary { padding-inline: 17px; }
+}
+@media (max-width: 355px) {
+  .primary { padding-inline: 12px; }
+}
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
+  .button { transition: background-color .2s, color .2s; }
 }

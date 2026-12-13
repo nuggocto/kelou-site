@@ -1,9 +1,8 @@
 ---
-import "@fontsource-variable/source-serif-4/standard.css";
+import "@fontsource-variable/fraunces/full.css";
 import "@fontsource-variable/dm-sans";
 import "@fontsource-variable/jetbrains-mono";
 import "../styles/global.css";
-import Mark from "../components/Mark.astro";
 import Seal from "../components/Seal.astro";
 import { REPO } from "../lib/changelog";
 
@@ -15,8 +14,8 @@ interface Props {
 
 const { title, description, version } = Astro.props;
 const canonical = new URL(Astro.url.pathname.replace(/index\.html$/, ""), Astro.site);
-const preview = new URL("/og.png?v=heron", Astro.site);
-const previewAlt = "Kelou, a Pomodoro timer for the Linux terminal. An ink-painted heron drinks from a water clock under a red sun.";
+const preview = new URL("/og.png?v=marsh", Astro.site);
+const previewAlt = "Kelou, a Pomodoro timer for the Linux terminal. A heron watches a drop fall from its beak into the marsh.";
 ---
 
 <!doctype html>
@@ -27,10 +26,10 @@ const previewAlt = "Kelou, a Pomodoro timer for the Linux terminal. An ink-paint
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
-    <link rel="icon" href="/favicon.svg?v=heron" type="image/svg+xml" sizes="any" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
-    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/favicon-32.png?v=marsh" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg?v=marsh" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=marsh" sizes="180x180" />
+    <meta name="theme-color" content="#fcf7e9" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -47,9 +46,11 @@ const previewAlt = "Kelou, a Pomodoro timer for the Linux terminal. An ink-paint
   <body>
     <a class="visually-hidden skip" href="#main">Skip to content</a>
     <header class="wrap site-header">
-      <a class="brand" href="/" aria-label="Kelou home"><Mark />Kelou</a>
+      <a class="brand" href="/" aria-label="Kelou home">
+        <img src="/favicon.svg?v=marsh" width="42" height="42" alt="" />Kelou
+      </a>
       <nav aria-label="Main">
-        <a href="/#features">Features</a>
+        <a href="/#features">How it works</a>
         <a href="/#install">Install</a>
         <a href="/#changelog">Changelog</a>
         <a class="github" href={REPO} aria-label="Kelou on GitHub">
@@ -73,7 +74,7 @@ const previewAlt = "Kelou, a Pomodoro timer for the Linux terminal. An ink-paint
         <Seal height={56} />
         <p>
           Kèlòu is an old Chinese word for a water clock.
-          <br />Kelou {version} by <a href="https://github.com/nuggocto">nuggocto</a> · Apache 2.0
+          <br />Kelou v{version} by <a href="https://github.com/nuggocto">nuggocto</a> · <a href={`${REPO}/blob/shrek/LICENSE`}>Apache 2.0</a>
         </p>
       </div>
       <nav aria-label="Footer">
@@ -88,7 +89,8 @@ const previewAlt = "Kelou, a Pomodoro timer for the Linux terminal. An ink-paint
 
 <style>
   .skip:focus {
-    position: static;
+    z-index: 4;
+    background: var(--paper);
     width: auto;
     height: auto;
     clip-path: none;
@@ -104,18 +106,21 @@ const previewAlt = "Kelou, a Pomodoro timer for the Linux terminal. An ink-paint
     gap: 24px;
   }
   .site-header {
-    padding-top: 32px;
+    padding-block: clamp(20px, 2.1vw, 36px);
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
   }
   .brand, nav a {
     text-decoration: none;
   }
   .brand {
     gap: 8px;
-    font-weight: 670;
+    font-weight: 720;
   }
   nav {
     gap: clamp(20px, 3vw, 42px);
-    font-weight: 500;
+    font-weight: 580;
   }
   .github {
     gap: 9px;
@@ -125,7 +130,6 @@ const previewAlt = "Kelou, a Pomodoro timer for the Linux terminal. An ink-paint
   .site-footer {
     padding: 48px 0;
     border-top: 1px solid var(--rule);
-    margin-top: 88px;
     color: var(--soft);
     flex-wrap: wrap;
   }
@@ -140,15 +144,19 @@ const previewAlt = "Kelou, a Pomodoro timer for the Linux terminal. An ink-paint
     gap: 12px 24px;
   }
   @media (max-width: 700px) {
-    .site-header { padding-top: 20px; gap: 12px; }
-    .site-header nav { gap: 16px; }
-    .brand { gap: 4px; }
-    .brand :global(svg) { width: 36px; }
+    .site-header { gap: 10px; }
+    .site-header nav { gap: 14px; }
+    .brand { gap: 5px; }
+    .brand img { width: 34px; height: auto; }
     .github { padding: 0; border: 0; }
     .github span, .arrow { display: none; }
-    .site-footer { margin-top: 56px; padding: 32px 0; }
+    .site-footer { padding: 32px 0; }
   }
-  @media (max-width: 460px) {
+  @media (max-width: 515px) {
     .site-header nav a:first-child { display: none; }
+  }
+  @media (max-width: 355px) {
+    .site-header nav { gap: 10px; }
+    .brand img { width: 28px; }
   }
 </style>

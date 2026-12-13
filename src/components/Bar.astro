@@ -49,8 +49,9 @@ const date = top.split("\n")[0].trim().replace(/^kelou\s+/, "");
     justify-content: space-between;
     gap: 12px;
     padding: 10px 16px;
-    border: 1px solid var(--rule);
-    border-radius: 8px;
+    color: var(--paper);
+    background: var(--ink);
+    border-radius: 6px;
   }
   .workspaces, .centre {
     display: flex;
@@ -59,21 +60,22 @@ const date = top.split("\n")[0].trim().replace(/^kelou\s+/, "");
   .workspaces i {
     width: 8px;
     height: 8px;
-    border: 1px solid var(--soft);
+    border: 1px solid currentColor;
     border-radius: 100%;
   }
   .workspaces i:first-child { background: currentColor; }
   .centre { gap: 20px; }
-  .kelou { color: var(--red); }
+  .kelou { color: #ff906b; }
   .tooltip {
     width: fit-content;
     margin: 10px max(0px, calc(50% - 280px)) 0 auto;
     padding: 10px 16px;
-    border: 1px solid var(--rule);
-    border-radius: 8px;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 6px;
   }
   .tooltip span { display: block; }
-  .tooltip span + span { color: var(--soft); }
+  .tooltip span + span { color: #b7d8dd; }
   @container (max-width: 610px) {
     .workspaces, .tray, .centre > span:first-child { display: none; }
     .bar { justify-content: center; text-align: center; }

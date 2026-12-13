@@ -1,12 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
-import Demo from "../components/Demo.astro";
-import Ripple from "../components/Ripple.astro";
-import Seal from "../components/Seal.astro";
+import Cover from "../components/Cover.astro";
 import Terminal from "../components/Terminal.astro";
 import Bar from "../components/Bar.astro";
 import Command from "../components/Command.astro";
 import Changelog from "../components/Changelog.astro";
+import WaterClock from "../components/WaterClock.astro";
 import { loadChangelog, REPO } from "../lib/changelog";
 
 const releases = await loadChangelog();
@@ -15,76 +14,35 @@ const version = releases[0].version;
 
 <Base
   title="Kelou, a Pomodoro timer for the Linux terminal"
-  description="Pick a task in the terminal and press Space to start. Close the window and follow the countdown in Waybar or Omarchy Shell."
+  description="Pick a task and press Space. Kelou keeps time even when you close the terminal. Follow your session in Waybar or Omarchy Shell."
   version={version}
 >
+  <Cover version={version} />
   <div class="wrap">
-    <section class="hero" aria-labelledby="name">
-      <div class="intro">
-        <h1 id="name">Kelou<Seal height={58} /></h1>
-        <p class="lede">
-          A Pomodoro timer for the Linux terminal.
-          Pick a task and press Space to start. Close the window and follow the countdown in your status bar.
-        </p>
-        <div class="actions">
-          <a class="button primary" href="#install">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
-            </svg>
-            Install Kelou
-          </a>
-          <Demo />
-        </div>
+    <section id="features" aria-labelledby="how">
+      <div class="description">
+        <h2 id="how">How it works</h2>
+        <p>Pick a task and press <kbd>Space</kbd>. As you work, the heron drinks and the drops track your progress. Press <kbd>Space</kbd> again to pause, or <kbd>b</kbd> for a break.</p>
+        <p>Leave yourself a note with <kbd>n</kbd> so you know where to pick up tomorrow. Kelou keeps your tasks, notes and history in one local SQLite file.</p>
+        <p>The seasons change in your terminal, too. Press <kbd>m</kbd> to turn off motion.</p>
+        <a href={`${REPO}#keys`}>All keyboard shortcuts ↗</a>
       </div>
-      <div class="painting">
-        <img src="/heron.webp" width="1536" height="1024" fetchpriority="high" alt="An ink-painted heron bends over a water clock under a vermilion sun." />
-        <svg viewBox="0 0 1536 1024" aria-hidden="true">
-          <path class="drop" d="M261 729q-10 14-10 21a10 10 0 0 0 20 0q0-7-10-21" fill="var(--ink)" />
-          <ellipse class="wave" cx="261" cy="796" rx="80" ry="10" stroke="var(--ink)" stroke-width="3" fill="none" />
-        </svg>
-      </div>
-    </section>
-
-    <Ripple />
-
-    <section id="features" aria-label="Features">
-      <article>
-        <div class="spot focus"></div>
-        <h2>One task at a time</h2>
-        <p>Choose a task and jot down where to start. Your other tasks can wait in Todo.</p>
-      </article>
-      <article>
-        <div class="spot terminal"></div>
+      <Terminal label="Kelou running in the terminal. The focus timer reads 24:52. Beside it are the task Write the import example and a note. A heron stands by a water clock below." />
+      <div class="description">
         <h2>Close the terminal</h2>
-        <p>Your timer keeps running, even through sleep or a reboot. Follow it in Waybar or Omarchy Shell.</p>
-      </article>
-      <article>
-        <div class="spot scroll"></div>
-        <h2>Yours to keep</h2>
-        <p>Tasks, notes, and history live in one SQLite file on your machine. No account or network required.</p>
-      </article>
-    </section>
-
-    <section class="section preview" aria-label="Kelou preview">
-      <div class="description">
-        <h2>In the terminal</h2>
-        <p>Press <kbd>Space</kbd> to start, pause, or resume focus. When time’s up, press <kbd>b</kbd> for a break. The drops track your progress as the heron drinks.</p>
-        <p>Kelou uses your terminal’s colours and respects <code>NO_COLOR</code>.</p>
-      </div>
-      <Terminal label="A focus session for Write the import example. The timer shows 24 minutes and 52 seconds left. The task note, Todo list, heron and keyboard shortcuts are all visible." />
-      <div class="description">
-        <h2>In your status bar</h2>
-        <p>In Waybar, hover to read your latest note, click to open Kelou, or right-click to pause or resume.</p>
+        <p>The timer keeps going through sleep and even a reboot. Follow it in Waybar or Omarchy Shell. Hover to read your note, or right-click to pause.</p>
+        <a href={`${REPO}#bar`}>Set up your status bar ↗</a>
       </div>
       <Bar />
     </section>
 
-    <section class="section" id="install" aria-labelledby="install-title">
+    <section id="install" aria-labelledby="install-title">
       <div class="description">
         <h2 id="install-title">Install Kelou</h2>
         <p>Free and open source for x86_64 Linux.</p>
-        <a href={`${REPO}/releases/latest`}>Download v{version}</a>
-        <a href={`${REPO}#release-binary-x86_64-linux`}>Manual installation</a>
+        <a href={`${REPO}/releases/latest`}>Download v{version} ↗</a>
+        <a href={`${REPO}#release-binary-x86_64-linux`}>Manual installation ↗</a>
+        <WaterClock />
       </div>
       <div class="steps">
         <div>
@@ -102,14 +60,14 @@ const version = releases[0].version;
           <p>Enable flakes first.</p>
           <Command code="nix profile install github:nuggocto/kelou" label="the Nix install command" />
         </div>
-        <p>Run <code>kelou</code> to start. To see the timer on every workspace, copy the <a href={`${REPO}#bar`}>Waybar or Omarchy Shell module</a> into your configuration.</p>
+        <p>Run <code>kelou</code> to start. Press <kbd>a</kbd> to add your first task.</p>
       </div>
     </section>
 
-    <section class="section" id="changelog" aria-labelledby="changelog-title">
+    <section id="changelog" aria-labelledby="changelog-title">
       <div class="description">
         <h2 id="changelog-title">Changelog</h2>
-        <a href={`${REPO}/releases`}>Releases on GitHub</a>
+        <a href={`${REPO}/releases`}>Releases on GitHub ↗</a>
       </div>
       <Changelog releases={releases} />
     </section>
@@ -117,117 +75,35 @@ const version = releases[0].version;
 </Base>
 
 <style>
-  .hero {
-    display: grid;
-    grid-template-columns: 43% 57%;
-    align-items: center;
-    padding: clamp(60px, 6vw, 88px) 0 clamp(56px, 5vw, 76px);
-  }
-  h1 {
-    display: flex;
-    align-items: center;
-    gap: .16em;
-    margin-left: -.04em;
-  }
-  h1 :global(svg) {
-    width: auto;
-    height: .39em;
-    transform: translateY(-12%) rotate(3deg);
-  }
-  .lede {
-    max-width: min(19em, 95%);
-    margin: 22px 0 34px;
-    font-size: var(--heading);
-    letter-spacing: -.025em;
-    line-height: 1.5;
-    color: #393936;
-    text-wrap: pretty;
-  }
-  .actions { display: flex; gap: 14px; flex-wrap: wrap; }
-  .painting { position: relative; width: 104%; }
-  .painting img, .painting svg {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-  .painting img, .spot { filter: brightness(1.015); }
-  .painting svg { position: absolute; inset: 0; }
-  .wave { opacity: 0; transform-origin: 261px 796px; }
-  @media (prefers-reduced-motion: no-preference) {
-    .drop { animation: drip 5s ease-in infinite; }
-    .wave { animation: spread 5s ease-out infinite; }
-  }
-  @keyframes drip {
-    0%, 62% { transform: translateY(0); }
-    69% { transform: translateY(42px); opacity: 1; }
-    70%, 84% { opacity: 0; }
-    85% { transform: translateY(-6px); opacity: 0; }
-    100% { transform: translateY(0); opacity: 1; }
-  }
-  @keyframes spread {
-    0%, 68% { transform: scale(.1); opacity: 0; }
-    70% { opacity: .8; }
-    88%, 100% { transform: scale(1.45); opacity: 0; }
-  }
-  #features {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 5%;
-    text-align: center;
-    margin: 44px 0 80px;
-  }
-  article p {
-    margin: 10px auto 0;
-    max-width: 20em;
-    color: var(--soft);
-    text-wrap: pretty;
-  }
-  .spot {
-    width: 108px;
-    height: 84px;
-    background: url('/vignettes.webp') center / 300% auto no-repeat;
-    margin: 0 auto 16px;
-  }
-  .focus { background-position: left center; }
-  .scroll { background-position: right center; }
-  .section {
+  .wrap { max-width: 1220px; }
+  section {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    align-items: start;
-    gap: 56px 8%;
-    padding: 68px 0;
-    border-top: 1px solid var(--rule);
+    gap: 60px 8%;
+    padding-block: clamp(58px, 6vw, 100px);
   }
-  .section:last-child { padding-bottom: 0; }
+  section + section { border-top: 1px solid var(--rule); }
+  #features { align-items: center; }
   .description p, .steps div p {
-    margin-top: 12px;
+    margin-top: 16px;
     color: var(--soft);
+    text-wrap: pretty;
   }
-  .description a { display: block; width: fit-content; margin-top: 12px; }
+  .description a { display: block; width: fit-content; margin-top: 15px; font-weight: 650; }
   .steps { display: grid; gap: 32px; grid-template-columns: minmax(0, 1fr); }
   .steps div p { margin: 6px 0 14px; }
-  @media (max-width: 1040px) {
-    .hero :global(.button) { padding-inline: 16px; }
-    .section { column-gap: 5%; }
+  kbd {
+    padding: 0 4px;
+    color: var(--ink);
+    border: 1px solid var(--rule);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+  }
+  @media (max-width: 1000px) {
+    section { column-gap: 5%; }
   }
   @media (max-width: 900px) {
-    .hero { grid-template-columns: 48% 52%; }
-    .section { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 44px 0; }
-    .preview .description:not(:first-child) { margin-top: 20px; }
+    section { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-block: 44px; }
     .description a { display: inline-block; margin-right: 20px; }
-  }
-  @media (max-width: 740px) {
-    .hero { display: flex; flex-direction: column; padding: 40px 0 24px; gap: 40px; }
-    .intro { text-align: center; }
-    h1, .actions { justify-content: center; }
-    .lede { max-width: 22em; margin: 16px auto 24px; text-wrap: balance; }
-    .painting { width: min(100%, 500px); }
-    #features { grid-template-columns: 1fr; gap: 32px; margin: 28px 0 44px; }
-    .spot { margin-bottom: 8px; }
-    article p { max-width: 24em; }
-  }
-  @media (max-width: 380px) {
-    .actions { gap: 8px; }
-    .hero :global(.button) { padding-inline: 10px; gap: 6px; }
   }
 </style>

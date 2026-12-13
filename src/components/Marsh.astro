@@ -1,0 +1,264 @@
+---
+import Heron from "./Heron.astro";
+
+// Vary the length and spacing of the small cuts in the water.
+const waves = Array.from({ length: 92 }, (_, i) => ({
+  x: (i * 239) % 1470 - 45,
+  y: 644 + (i * 61) % 176,
+  width: 10 + (i * 43) % 90,
+}));
+const seasons = ["Summer", "Autumn", "Winter", "Spring"] as const;
+interface Props {
+  initialSeason: (typeof seasons)[number];
+}
+const { initialSeason } = Astro.props;
+
+// Keep the flakes and petals scattered even when motion is disabled.
+const particles = [
+  [693, 253], [756, 470], [874, 326], [954, 195], [1017, 485], [1081, 269],
+  [1130, 568], [1237, 303], [1333, 215], [1295, 561], [1410, 359], [907, 587],
+  [792, 202], [937, 418], [815, 535], [1235, 446], [1166, 178], [1375, 615],
+  [733, 319], [1078, 382], [1355, 464], [982, 560], [1301, 149], [684, 537],
+];
+---
+
+<div class="marsh" data-season={initialSeason}>
+  <svg class="print" viewBox="0 0 1440 820" role="img" aria-label="A heron watches a drop fall from its beak, sending ripples across the marsh.">
+    <defs>
+      <path id="gull" d="M0 0q20-6 34 8Q46-12 73-12 46-7 35 15 18 2 0 0Z"/>
+      <g id="rush">
+        <path d="M0 0Q15-131-20-270" stroke="currentColor" fill="none" stroke-width="3"/>
+        <path d="M-21-255c-4-1-18-64-12-66s22 61 12 66ZM0 0q-27-148-96-202Q-46-143 0 0Zm1-3q3-142 53-207Q22-148 1-3ZM1-2q8-101-39-210Q-15-131 1-2Z"/>
+      </g>
+      <g id="grass">
+        <path d="M0 0Q-25-125-114-160-54-130 0 0ZM0 0q-10-109 52-179Q12-116 0 0ZM-1 0q-40-86-115-78Q-52-63-1 0ZM6 0Q9-102 101-121 35-95 6 0ZM-3 0q-29-112-45-209Q-52-83-3 0Z"/>
+      </g>
+      <g id="pines">
+        <path d="m0 0 5-28 2 10 5-10L17-8l7-63 2 17 2-1 1 11 2-3 2 17 2-1 3 23 3-31 2 5 2-12 2 15 2-3 5 26 6-48 5 28 3-10 3 16 6-8 3 14 2-5L89 0z"/>
+      </g>
+      <g id="lily">
+        <path d="M-59 0Q-59-9-9-10L4-2l4-8C70-8 88 5 17 8-16 10-59 6-59 0Z"/>
+        <path fill="#fffbed" d="M0 1q-23 0-28-15l11 3-2-9 12 5 6-14 8 15 13-7-3 11 12-5Q22 1 0 1Z"/>
+        <path fill="var(--sun)" d="m0 1-12-12 8 4 2-8L2-6l12-6Z"/>
+      </g>
+    </defs>
+    <circle class="sun" cx="1104" cy="292" r="166" fill="var(--sun)"/>
+    <path fill="var(--paper)" d="M1162 215q44-9 87-6l66 1 28 6zm73-19 38-4 57 3zm-338 39 71-5 41 4z"/>
+    <g fill="var(--ink)" transform="translate(22 -4)">
+      <use href="#gull" transform="translate(602 218) rotate(-8) scale(.74)"/>
+      <use href="#gull" transform="translate(663 180) rotate(8) scale(.46)"/>
+      <use href="#gull" transform="translate(575 174) rotate(13) scale(.33)"/>
+    </g>
+
+    <!-- The far bank -->
+    <path fill="var(--far)" d="M-1500 545H-50c77 0 97 55 170 61 80 7 110 26 197 28 127 4 164-12 232-22 54-8 92-4 171-41 49-23 87-2 150-29 116-50 150-6 225-25 119-31 177-12 263-64 61-36 106-39 180-58h1400v266h-4438Z"/>
+    <path fill="var(--hills)" d="M-1500 570H-50q115 26 172 49l113 18-100 10H-1500ZM461 644c129-14 184-32 232-31 97 3 120-41 218-36 109 5 140-53 260-56 104-2 204-39 318-33h1500v174Z"/>
+    <g fill="var(--bank)">
+      <path d="M-1500 598H-80L53 617l123 27h-1676ZM715 645q125-13 195-30c70-20 142-5 207-29 70-26 201-20 259-44l103-11h1500v134z"/>
+      {Array.from({ length: 11 }, (_, i) => (
+        <use href="#pines" transform={`translate(${815 + 61 * i} ${639 - 9 * i}) scale(.83 ${.24 + i * .06 + (i % 3) * .19})`}/>
+      ))}
+      <use href="#pines" transform="translate(0 627) scale(.8 .4)"/>
+    </g>
+    <path fill="var(--dusk)" d="M898 646q83-12 120-12l52-12 45 4 81-27 79-2 115-27 109-24h1400v116Z"/>
+    <path fill="var(--paper)" d="M518 628h151l-50 4zm239-30h97l-29 4zm83-6h219l-70 3z"/>
+    <path fill="var(--water)" d="M-1500 640h4500v180h-4500z"/>
+    <g fill="var(--bank)">
+      <path d="M-20 638h261l-139 5 41 5-172 3zm695 1h800v41l-142-10 22-4-164-5 35-4-220 2 52-6-249-1 82-6z"/>
+      <path opacity=".5" d="m1329 694-101-5 53-6-228-3 207-5 57 4 47-5zm-562 52 114-2 96 4-134 3zm-452-70 94-3 39 3-93 3Z"/>
+    </g>
+    <g fill="var(--paper)">
+      <path d="M-900 640q917-5 1480-2l202 2-381 3 159 3-486-3zm1190 18 245-3-137 5zm203 35 161-3-43 4zm275-35 177-2-55 3zm375-3 132-3-39 4zm-159 69 175 3-85 2zm-712 73 188-4 68 4zm396-27 117-6 216 4-112 4z"/>
+      {waves.map(({x, y, width}, i) => (
+        <path d={`M${x} ${y}l${width} -1.6 -${width * .6} 2.8z`} opacity={i % 3 === 0 ? .9 : .55}/>
+      ))}
+    </g>
+    <g fill="none" stroke-width="2.3">
+      <path stroke="var(--dusk)" d="M680 682c-71 2-45 12 26 8 31-2 23-7 0-7m-62-4c-100 12-1 26 104 15 55-6 23-17-40-18"/>
+      <path stroke="var(--paper)" stroke-width="3" d="M624 679c-62 7-32 18 41 19m54-26c155 9 111 33-49 32m-32-37c-121 9-132 31-25 38m69 6c80 1 137-6 165-15"/>
+      <ellipse class="wave" stroke="var(--ink)" cx="687" cy="686" rx="102" ry="15"/>
+      <ellipse class="wave second" stroke="var(--paper)" cx="687" cy="686" rx="118" ry="16"/>
+    </g>
+    <Heron />
+    <path class="drop" fill="var(--ink)" d="M687 593c-2 10-8 15-8 21a8 8 0 0 0 16 0c0-6-6-11-8-21Z"/>
+    <g fill="var(--dusk)">
+      <path class="pad" d="M427 746c0-9 87-11 110-2l-54 2 45 4q-90 9-101-4Z"/>
+      <path d="M815 713q37-10 82 0l-30 2 22 2q-72 4-74-4ZM1182 786q21-19 100-4l-36 5 43 2q-101 10-107-3Z"/>
+      <use class="near" href="#lily" transform="translate(555 728) scale(.78)"/>
+      <use class="flower" href="#lily" transform="translate(945 787) scale(1.09)"/>
+      <use href="#lily" transform="translate(1199 733) scale(.57)"/>
+    </g>
+    <g fill="currentColor" color="var(--dusk)">
+      <use href="#rush" transform="translate(1436 786) rotate(-12) scale(.88)"/>
+      <use href="#rush" transform="translate(1346 771) rotate(12) scale(1.17)"/>
+      <use href="#grass" transform="translate(1309 795) rotate(8)"/>
+      <use href="#grass" transform="translate(14 765) rotate(10)"/>
+      <use href="#rush" transform="translate(-19 774) rotate(20) scale(.75)"/>
+    </g>
+    <g fill="currentColor">
+      <path d="M-1500 682H-45q48 51 115 73l-73-4 99 23-34 2 54 7-92 3 92 14-29 4 82 16h-1669ZM1109 820l196-16-37-4 83-16-71-9 67-22-58 6 70-20-16-3 115-31h1542v116Z"/>
+      <use href="#grass" transform="translate(65 800) scale(.9)"/>
+      <use href="#rush" transform="translate(4 746) rotate(-5) scale(.87)"/>
+      <use href="#grass" transform="translate(10 812) rotate(32) scale(1.18)"/>
+      <use href="#grass" transform="translate(1364 827) rotate(-13) scale(1.26)"/>
+      <use href="#grass" transform="translate(1428 790) scale(1.4)"/>
+      <use href="#rush" transform="translate(1458 819) rotate(-5) scale(.74)"/>
+      <use href="#rush" transform="translate(1409 773) rotate(7) scale(1.4)"/>
+      <use href="#grass" transform="translate(1272 833) scale(.8 .56)"/>
+    </g>
+    <g class="weather">
+      {particles.map(([x, y], i) => (
+        <g transform={`translate(${x} ${y}) scale(${.6 + (i % 5) * .12})`}>
+          <path style={`--delay: -${i * .53}s; --tilt: ${i * 137}deg`} d="M0 0q1-12 12-11Q9-1 0 0"/>
+        </g>
+      ))}
+    </g>
+  </svg>
+  <div class="seasons" role="group" aria-label="Change the season" hidden>
+    {[-1, 1].map((step) => (
+      <button type="button" value={step} aria-label={`${step < 0 ? "Previous" : "Next"} season`}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M3 12h17M13 5l7 7-7 7"/>
+        </svg>
+      </button>
+    ))}
+    <span aria-live="polite">
+      {seasons.map((name, i) => (
+        <span hidden={name !== initialSeason} data-name={name}>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            {i === 0 && <><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></>}
+            {i === 1 && <path d="M6 17c-7-13 11-11 14-15 1 8 2 20-12 17m-5 3 12-12"/>}
+            {i === 2 && <path d="M12 1v22M2 6l20 12M2 18 22 6M9 3l3 3 3-3M9 21l3-3 3 3M2 10l5-1-1-5m12 16-1-5 5-1M2 14l5 1-1 5M18 4l-1 5 5 1"/>}
+            {i === 3 && <><circle cx="12" cy="12" r="3"/><path d="M8 6a4 4 0 1 1 8 0 4 4 0 1 1 4 7 4 4 0 1 1-5 6 4 4 0 1 1-7-1 4 4 0 1 1-4-7 4 4 0 0 1 4-5Z"/></>}
+          </svg>
+          {name}
+        </span>
+      ))}
+    </span>
+  </div>
+</div>
+
+<script>
+  const marsh = document.querySelector<HTMLElement>(".marsh")!;
+  const controls = marsh.querySelector<HTMLElement>(".seasons")!;
+  const labels = [...controls.querySelectorAll<HTMLElement>("[data-name]")];
+  let season = labels.findIndex((label) => !label.hidden);
+  controls.hidden = false;
+  for (const button of controls.querySelectorAll("button")) {
+    button.addEventListener("click", () => {
+      labels[season].hidden = true;
+      season = (season + Number(button.value) + labels.length) % labels.length;
+      labels[season].hidden = false;
+      marsh.dataset.season = labels[season].dataset.name;
+    });
+  }
+</script>
+
+<style>
+  .marsh {
+    --sun: #f65b32;
+    --far: #d7e3dd;
+    --hills: #a7c7c9;
+    --bank: #7dabb7;
+    --dusk: #36647a;
+    --water: #b7d8dd;
+    position: absolute;
+    inset: auto 0 0;
+    margin: auto;
+    max-width: 1667px;
+  }
+  [data-season="Autumn"] {
+    --sun: #e44320;
+    --far: #f5d6a8;
+    --hills: #e9aa75;
+    --bank: #d78155;
+    --dusk: #974930;
+    --water: #f2bf88;
+  }
+  [data-season="Winter"] {
+    --sun: #f1a08a;
+    --far: #e2e4ef;
+    --hills: #b6c8dd;
+    --bank: #889fba;
+    --dusk: #526284;
+    --water: #d7e7ef;
+  }
+  [data-season="Spring"] {
+    --sun: #ff8478;
+    --far: #d8e6c6;
+    --hills: #abcba8;
+    --bank: #79b499;
+    --dusk: #317467;
+    --water: #b6dfcf;
+  }
+  .print { display: block; width: 100%; overflow: visible; }
+  .weather { fill: #bc421a; }
+  .weather path { transform: rotate(var(--tilt)); }
+  [data-season="Summer"] .weather { display: none; }
+  [data-season="Spring"] .weather { fill: #e9888c; }
+  [data-season="Winter"] .weather path {
+    fill: white;
+    stroke: #b6c8dd;
+    d: path("M-4 0a4 4 0 1 0 8 0 4 4 0 1 0-8 0");
+  }
+  .seasons:not([hidden]), .seasons span:not([hidden]) {
+    display: flex;
+    align-items: center;
+  }
+  .seasons {
+    position: absolute;
+    bottom: 6%;
+    left: calc(20% - 96px);
+    font-weight: 600;
+  }
+  .seasons > span { width: 104px; justify-content: center; }
+  .seasons span span { gap: 8px; }
+  button { display: grid; place-items: center; width: 44px; height: 44px; }
+  button:first-child svg { transform: rotate(180deg); }
+  button:last-of-type { order: 1; }
+  button:hover { color: var(--ink); background: #fff7; border-radius: 50%; }
+  .wave { opacity: 0; transform-origin: 687px 686px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .drop { animation: drip 4s infinite; transform-origin: 687px 593px; }
+    .wave { animation: ripple 4s ease-out infinite; }
+    .second { animation-delay: .18s; }
+    .print :is(g, path, circle) { transition: fill .65s, color .65s; }
+    .weather path { animation: fall 8s linear infinite var(--delay); }
+  }
+  @keyframes drip {
+    0% { transform: scale(.55); }
+    45% { transform: scale(.73); }
+    75% { transform: scale(.9, 1); animation-timing-function: ease-in; }
+    85% { transform: translateY(66px) scale(.85); opacity: 1; }
+    86% { transform: translateY(66px); opacity: 0; }
+    87% { transform: scale(.15); opacity: 0; }
+    100% { transform: scale(.55); opacity: 1; }
+  }
+  @keyframes ripple {
+    0%, 84% { transform: scale(.1); opacity: 0; }
+    86% { opacity: .8; }
+    100% { transform: scale(1.7); opacity: 0; }
+  }
+  @keyframes fall {
+    0% { transform: translate(60px,-100px); opacity: 0; }
+    30% { opacity: 1; }
+    65% { transform: translate(-40px,30px) rotate(100deg); opacity: .9; }
+    100% { transform: translate(-60px,100px) rotate(240deg); opacity: 0; }
+  }
+  @media (min-width: 761px) and (max-width: 1240px) {
+    .pad { display: none; }
+    .seasons { left: 14.5%; bottom: 4%; }
+  }
+  @media (min-width: 761px) and (max-width: 960px) {
+    .near { display: none; }
+    .seasons { bottom: 2%; }
+  }
+  @media (max-width: 760px) {
+    .marsh { width: 160%; left: auto; }
+    .flower, .near { display: none; }
+    .seasons { left: calc(60% - 96px); bottom: 1%; }
+  }
+  @media (max-width: 400px) {
+    .seasons { bottom: 0; }
+  }
+</style>
