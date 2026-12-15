@@ -14,18 +14,18 @@ export interface Capture {
 export const CELL_W = 9; // JetBrains Mono advances 0.6em at the 15px body size
 export const CELL_H = 20;
 
-// The terminal uses the same palette as the marsh, on a dark background.
+// A light terminal theme in the page's ink colours.
 const COLOURS: Record<string, string> = {
-  default: "#fcf7e9",
-  black: "#b7d8dd",
-  red: "#ff906b",
-  green: "#acdeb3",
-  brown: "#ffc166",
-  yellow: "#ffc166",
-  blue: "#99c9ef",
-  magenta: "#efb0bf",
-  cyan: "#8ad7dd",
-  white: "#fcf7e9",
+  default: "#1d1b19",
+  black: "#1d1b19",
+  red: "#a8352a",
+  green: "#4b7438",
+  brown: "#9a6f24",
+  yellow: "#9a6f24",
+  blue: "#2f5c94",
+  magenta: "#86407f",
+  cyan: "#24708f",
+  white: "#5d574e",
 };
 
 export function colour(fg: string): string {

@@ -1,10 +1,59 @@
 ---
 import Base from "../layouts/Base.astro";
-import Cover from "../components/Cover.astro";
+import Painting from "../components/Painting.astro";
 import { loadChangelog } from "../lib/changelog";
+
 const [latest] = await loadChangelog();
 ---
 
-<Base title="Page not found · Kelou" description="There’s no page at this address." version={latest.version}>
-  <Cover lost />
+<Base title="Page not found · Kelou" description="There is no page at this address." version={latest.version}>
+  <section class="wrap lost" aria-labelledby="lost-title">
+    <div class="intro">
+      <h1 id="lost-title">404</h1>
+      <p class="lede">There’s no page at this address. It may have moved, or the link has a typo.</p>
+      <div class="actions">
+        <a class="button primary" href="/">Back home</a>
+        <a class="button" href="/#install">Install Kelou</a>
+      </div>
+    </div>
+    <Painting />
+  </section>
 </Base>
+
+<style>
+  .lost {
+    display: grid;
+    grid-template-columns: 43% 57%;
+    align-items: center;
+    padding: clamp(60px, 6vw, 88px) 0 0;
+  }
+  h1 {
+    margin-left: -.04em;
+  }
+  .lede {
+    max-width: min(19em, 95%);
+    margin: 22px 0 34px;
+    font-size: var(--heading);
+    letter-spacing: -.025em;
+    line-height: 1.5;
+    color: #393936;
+    text-wrap: pretty;
+  }
+  .actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  @media (max-width: 1040px) {
+    .lost :global(.button) { padding-inline: 16px; }
+  }
+  @media (max-width: 900px) {
+    .lost { grid-template-columns: 48% 52%; }
+  }
+  @media (max-width: 740px) {
+    .lost { display: flex; flex-direction: column; padding-top: 40px; gap: 40px; }
+    .intro { text-align: center; }
+    .actions { justify-content: center; }
+    .lede { max-width: 22em; margin: 16px auto 24px; text-wrap: balance; }
+  }
+  @media (max-width: 380px) {
+    .actions { gap: 8px; }
+    .lost :global(.button) { padding-inline: 10px; }
+  }
+</style>

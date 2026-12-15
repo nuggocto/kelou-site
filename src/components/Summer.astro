@@ -1,0 +1,141 @@
+---
+const lights = [
+  [112, 644], [393, 578], [485, 783], [572, 693], [685, 832],
+  [956, 742], [1052, 823], [1136, 611], [1284, 701], [1434, 561], [1470, 842],
+];
+---
+
+<defs>
+  <linearGradient id="jade" x1="0" y1=".1" x2=".8" y2="1">
+    <stop stop-color="#b3bf9a" />
+    <stop offset=".45" stop-color="#6b8876" />
+    <stop offset="1" stop-color="#294742" />
+  </linearGradient>
+  <linearGradient id="lotus" x1=".4" y1="0" x2=".55" y2="1">
+    <stop stop-color="#be2339" />
+    <stop offset=".24" stop-color="#f47583" />
+    <stop offset=".76" stop-color="#ffddd4" />
+    <stop offset="1" stop-color="#fff5df" />
+  </linearGradient>
+  <g id="pad">
+    <path fill="url(#jade)" d="M-103 2C-101-8-64-14-25-13L-33-15Q20-22 60-12C103-10 118 4 73 10L32 16 6 5 19 17Q-63 19-89 8L-80 8Q-102 5-103 2Z" />
+    <path fill="#253e37" opacity=".54" d="M-103 2Q-63 16 5 9L18 17C-36 19-91 12-103 2ZM15 6Q60 10 101-1 88 10 31 16Z" />
+    <path fill="#e1e4be" opacity=".76" d="M-88-4Q-56-14-14-12L-69-6ZM-68 5 0 0-28 4ZM10 0 77-6 57-3ZM1 1-27-12-9-6Z" />
+  </g>
+  <g id="lotus-petal">
+    <path fill="url(#lotus)" stroke="#d95065" stroke-width="1.1" d="M0 0C-23-14-28-39 1-73 3-59 39-33 0 0Z" />
+    <path fill="#cc2544" opacity=".5" d="M1-73Q-18-36-8-13-29-44 1-73ZM3-62Q16-42 6-24 12-42 3-62Z" />
+    <path fill="#fff4e8" d="M-4-55Q-10-38 0-10-14-36-4-55Z" />
+  </g>
+  <linearGradient id="wing">
+    <stop stop-color="#59463e" stop-opacity=".85" />
+    <stop offset=".72" stop-color="#b0afa0" stop-opacity=".12" />
+    <stop offset="1" stop-color="#36312f" stop-opacity=".55" />
+  </linearGradient>
+  <g id="wings" fill="url(#wing)" stroke="#575047" stroke-width="1.3">
+    <path d="M0 0C14-18 66-57 71-45S30-4 0 0ZM2 2C35-16 82-19 79-7S37 10 2 2Z" />
+    <path fill="none" stroke-width=".8" d="M2 0 65-42M4 1 72-7" />
+  </g>
+  <radialGradient id="glow">
+    <stop stop-color="#fffddd" />
+    <stop offset=".16" stop-color="#ffcd45" />
+    <stop offset=".34" stop-color="#f9b635" stop-opacity=".47" />
+    <stop offset="1" stop-color="#ffda59" stop-opacity="0" />
+  </radialGradient>
+</defs>
+
+<!-- The pads sit just above the reflected reeds in the original print. -->
+<g transform="translate(1240 912)">
+  <use href="#pad" transform="translate(112 -8) scale(.92 .81)" />
+  <use href="#pad" transform="translate(-65 11) scale(1.13 1)" />
+  <use href="#pad" transform="translate(79 24) scale(.62 .53)" />
+  <g class="bloom">
+    <path fill="#46634c" d="M-12 9Q-6-23-20-68-2-36-6 9ZM110-5Q125-60 144-95 122-44 115-4Z" />
+    <g transform="translate(144 -93) rotate(18) scale(.76)">
+      <use href="#lotus-petal" />
+      <path fill="url(#lotus)" d="M0 0C-21-9-23-33-14-48Q-13-28 13-21L18-39Q23-14 0 0Z" />
+      <path fill="#59714e" d="M0 4Q-16-5-17-20L0-4 16-23Q13-5 0 4Z" />
+    </g>
+    <g transform="translate(-20 -62) rotate(-7)">
+      <use href="#lotus-petal" transform="rotate(-49) scale(1 1.15)" />
+      <use href="#lotus-petal" transform="rotate(41) scale(1 1.12)" />
+      <use href="#lotus-petal" transform="translate(2 -12) scale(1.18 1.06)" />
+      <use href="#lotus-petal" transform="rotate(-72) scale(.91 1.13)" />
+      <use href="#lotus-petal" transform="rotate(73) scale(.95 1.16)" />
+      <path fill="#d28013" d="M-12-11-26-35-14-28-13-42-5-30 2-43 7-30 20-40 16-26 30-31 13-12Z" />
+      <ellipse cy="-24" rx="14" ry="7" fill="#ffce55" />
+      <use href="#lotus-petal" transform="translate(0 3) rotate(-56) scale(.98 .81)" />
+      <use href="#lotus-petal" transform="translate(1 3) rotate(55) scale(.9 .85)" />
+      <use href="#lotus-petal" transform="translate(0 4) scale(1.24 .4)" />
+    </g>
+  </g>
+  <g class="reflection" opacity=".52">
+    <path fill="#436356" d="M-155 38Q-92 32-27 40L-5 37-41 44ZM45 46 154 42 121 48ZM118 10 197 3 184 9Z" />
+    <path fill="#de5464" d="M-76 49-18 45 32 52-24 51-6 55ZM-81 67Q-60 59 14 62L-29 67 21 68-4 72ZM-54 82-12 78 1 83Z" />
+  </g>
+</g>
+
+<g class="dragonfly" transform="translate(490 640)">
+  <g class="flight">
+    <g class="beat">
+      <use href="#wings" />
+      <use href="#wings" transform="scale(1 -.76)" opacity=".8" />
+    </g>
+    <path fill="#bf2214" d="M-9-5Q5-11 20-3L97 1 98 4 19 3Q0 11-9 4Z" />
+    <path fill="#45281e" d="M-6 0Q-16-12-20-2L-19 6-8 7ZM-5 4-4 14 8 18 0 12 0 3ZM28-3 31 4 32-3ZM54-1 56 4 57-1ZM90 0 92 5 99 4 97 1Z" />
+    <path fill="#ffb28c" d="M-6-4Q4-8 15-3Z" />
+  </g>
+</g>
+<g class="fireflies">
+  {lights.map(([x, y], i) => (
+    <g transform={`translate(${x} ${y})`}>
+      <circle r={i % 3 === 0 ? 31 : 22} fill="url(#glow)" style={`--delay:-${i * 1.7}s; --period:${6 + i % 4}s`} />
+    </g>
+  ))}
+</g>
+
+<style>
+  :global([data-time="evening"]) .dragonfly,
+  :global([data-time="night"]) .dragonfly,
+  :global([data-time="morning"]) .fireflies,
+  :global([data-time="afternoon"]) .fireflies { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global([data-season="Summer"]) .bloom { animation: lean 6s ease-in-out infinite alternate; }
+    :global([data-season="Summer"]) .reflection { animation: glint 3s ease-in-out infinite alternate; }
+    :global([data-season="Summer"]:is([data-time="morning"], [data-time="afternoon"])) .flight {
+      animation: skim 14s ease-in-out infinite;
+    }
+    :global([data-season="Summer"]:is([data-time="morning"], [data-time="afternoon"])) .beat {
+      animation: beat .24s ease-in-out infinite alternate;
+    }
+    :global([data-season="Summer"]:is([data-time="evening"], [data-time="night"])) .fireflies circle {
+      animation: glow var(--period) ease-in-out infinite alternate var(--delay);
+    }
+  }
+  @keyframes lean {
+    from { transform: rotate(-2deg); }
+    to { transform: rotate(3deg); }
+  }
+  @keyframes glint {
+    to { transform: translate(-6px, 1px) scale(1.08, .92); opacity: .25; }
+  }
+  @keyframes skim {
+    0%, 100% { transform: translate(-52px, -58px) rotate(-24deg); }
+    15% { transform: translate(-63px, -40px) rotate(-18deg); }
+    32% { transform: translate(40px, 103px) rotate(12deg); }
+    42% { transform: translate(47px, 90px) rotate(5deg); }
+    62% { transform: translate(7px, 155px) rotate(-9deg); }
+    74% { transform: translate(-4px, 144px) rotate(-14deg); }
+  }
+  @keyframes beat {
+    from { transform: scaleY(.55); }
+    to { transform: scaleY(1.1); }
+  }
+  @keyframes glow {
+    0% { transform: translate(-24px, 39px); opacity: .16; }
+    28% { opacity: 1; }
+    54% { transform: translate(33px, -9px); opacity: .25; }
+    83% { opacity: .94; }
+    100% { transform: translate(12px, -62px); opacity: .42; }
+  }
+</style>
