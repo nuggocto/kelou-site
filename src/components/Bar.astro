@@ -26,8 +26,11 @@ const date = top.split("\n")[0].trim().replace(/^kelou\s+/, "");
   <div class="bar">
     <span class="workspaces" aria-hidden="true"><i></i><i></i><i></i></span>
     <span class="centre">
-      <span>{date} {clock}</span>
-      <span class="kelou">{text}</span>
+      <span class="clock">{date} {clock}</span>
+      <span class="kelou">
+        <span class="drop"><img src="/waybar-drop.svg" width="18" height="18" alt="" /></span>
+        <span class="timer">{text}</span>
+      </span>
     </span>
     <span class="tray">100%</span>
   </div>
@@ -63,8 +66,32 @@ const date = top.split("\n")[0].trim().replace(/^kelou\s+/, "");
     border-radius: 100%;
   }
   .workspaces i:first-child { background: currentColor; }
-  .centre { gap: 20px; }
-  .kelou { color: var(--red); }
+  .centre { align-items: center; gap: 18px; min-width: 0; }
+  .clock { white-space: nowrap; }
+  .kelou {
+    display: flex;
+    align-items: stretch;
+    min-width: 0;
+    border-radius: 8px;
+    background: #eaf1f3;
+    color: #284859;
+    box-shadow: inset 0 0 0 1px #cfdee3;
+    font-weight: 500;
+  }
+  .drop {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 32px;
+    background: #90adba;
+    border-radius: 8px 0 0 8px;
+  }
+  .timer {
+    padding: 3px 10px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
   .tooltip {
     width: fit-content;
     margin: 10px max(0px, calc(50% - 280px)) 0 auto;
@@ -74,8 +101,8 @@ const date = top.split("\n")[0].trim().replace(/^kelou\s+/, "");
   }
   .tooltip span { display: block; }
   .tooltip span + span { color: var(--soft); }
-  @container (max-width: 610px) {
-    .workspaces, .tray, .centre > span:first-child { display: none; }
+  @container (max-width: 650px) {
+    .workspaces, .tray, .clock { display: none; }
     .bar { justify-content: center; text-align: center; }
     .tooltip { margin-inline: auto; }
   }

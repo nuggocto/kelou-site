@@ -74,7 +74,12 @@ const version = releases[0].version;
         <p>In Waybar, hover to read your latest note, click to open Kelou, or right-click to pause or resume.</p>
         <a href={`${REPO}#bar`}>Set up Waybar or Omarchy Shell</a>
       </div>
-      <Bar />
+      <div class="waybar">
+        <Bar />
+        <p>Already using the Kelou module? Run this once and reload Waybar to add the water drop badge.</p>
+        <Command code="kelou setup waybar" label="the Waybar setup command" />
+        <p>Kelou backs up your stylesheet. To remove the badge, run <code>kelou setup waybar --restore</code> and reload Waybar.</p>
+      </div>
     </section>
 
     <section class="section" id="install" aria-labelledby="install-title">
@@ -178,6 +183,8 @@ const version = releases[0].version;
     color: var(--soft);
   }
   .description a { display: block; width: fit-content; margin-top: 12px; }
+  .waybar p { margin: 20px 0 10px; color: var(--soft); }
+  .waybar p:last-child { margin: 10px 0 0; }
   .steps { display: grid; gap: 32px; grid-template-columns: minmax(0, 1fr); }
   .steps div p { margin: 6px 0 14px; }
   @media (max-width: 1040px) {
