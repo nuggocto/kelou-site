@@ -10,39 +10,41 @@ from base64 import b64encode
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
-html = (root / "dist/index.html").read_text(encoding="utf-8")
-seal = re.search(r'<svg[^>]*aria-label="刻漏".*?</svg>', html, re.S).group(0)
-fonts = root / "node_modules/@fontsource-variable"
+dist = root / "dist"
+html = (dist / "index.html").read_text(encoding="utf-8")
 
-
-def data_url(path, mime):
-    return f"data:{mime};base64,{b64encode(path.read_bytes()).decode('ascii')}"
-
-
-serif = data_url(fonts / "source-serif-4/files/source-serif-4-latin-standard-normal.woff2", "font/woff2")
-sans = data_url(fonts / "dm-sans/files/dm-sans-latin-wght-normal.woff2", "font/woff2")
-heron = data_url(root / "public/heron.webp", "image/webp")
+# Use the actual print, including the scoped styles, without loading the demo
+# or running the scripts that would change the season on the viewer's device.
+scene = html[html.index('<div class="scene"'):html.index("</h1>")]
+scene = re.sub(r"<script\b.*?</script>", "", scene, flags=re.S)
+scene = scene.replace('src="/', 'src="./')
+styles = "\n".join(
+    (dist / path).read_text(encoding="utf-8")
+    for path in re.findall(r'<link rel="stylesheet" href="/([^"]+)"', html)
+)
+styles = re.sub(r"""url\((["']?)/""", r"url(\1./", styles)
+# A local file cannot load a sibling file as a CSS mask in Firefox.
+mountains = b64encode((dist / "mountains.webp").read_bytes()).decode("ascii")
+styles = styles.replace("./mountains.webp", f"data:image/webp;base64,{mountains}")
 page = f"""<!doctype html><html><head><meta charset="utf-8"><style>
-@font-face {{ font-family: "Serif"; src: url("{serif}"); font-weight: 200 900; }}
-@font-face {{ font-family: "Sans"; src: url("{sans}"); font-weight: 100 1000; }}
-body {{ margin: 0 56px 0 72px; height: 630px; display: grid; grid-template-columns: 1fr 640px;
-        align-items: center; gap: 24px; color: #191918; }}
-h1 {{ display: flex; align-items: center; gap: .16em; margin: 0 0 24px -.04em;
-      font: 500 152px/1 "Serif"; font-variation-settings: "opsz" 60; letter-spacing: -.07em; }}
-h1 svg {{ height: .39em; width: auto; transform: translateY(-12%) rotate(3deg); }}
-p {{ font: 30px/1.35 "Sans"; letter-spacing: -.025em; margin: 0; color: #393936; }}
-img {{ display: block; width: 100%; height: auto; filter: brightness(1.015); }}
-</style></head><body><div><h1>Kelou{seal}</h1><p>A Pomodoro timer for the Linux terminal.</p></div>
-<img src="{heron}" alt=""></body></html>"""
+{styles}
+body .scene {{ height: 630px; }}
+body .intro {{ width: 85%; }}
+p {{ max-width: 15em; font: 450 28px/1.35 var(--serif); letter-spacing: -.025em; margin-top: 20px; text-wrap: balance; }}
+* {{ animation-play-state: paused !important; }}
+</style></head><body><div class="print">{scene}</h1>
+<p>A Pomodoro timer for the Linux terminal.</p></div></div></div></body></html>"""
 
-with tempfile.TemporaryDirectory(prefix="kelou-og-") as work:
-    src = Path(work) / "og.html"
-    src.write_text(page, encoding="utf-8")
+with tempfile.TemporaryDirectory(prefix="kelou-og-") as work, tempfile.NamedTemporaryFile(
+    dir=dist, suffix=".html", mode="w", encoding="utf-8"
+) as src:
+    src.write(page)
+    src.flush()
     profile = Path(work) / "profile"
     profile.mkdir()
     subprocess.run(
         ["firefox", "--headless", "--no-remote", "--profile", profile, "--window-size=1200,630",
-         "--screenshot", root / "public/og.png", src.as_uri()],
+         "--screenshot", root / "public/og.png", Path(src.name).as_uri()],
         check=True, timeout=60, stdout=subprocess.DEVNULL,
     )
 print("wrote public/og.png")

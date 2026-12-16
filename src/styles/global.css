@@ -1,119 +1,108 @@
 :root {
-  --ink: #191918;
-  --soft: #595955;
-  --rule: #dededa;
-  --red: #bd271b;
+  --ink: #211f1a;
+  --paper: #f8f4e9;
+  --soft: #544e42;
+  --rule: #423b2a46;
+  --red: #a52b1a;
   --serif: "Source Serif 4 Variable", Georgia, serif;
   --sans: "DM Sans Variable", sans-serif;
   --mono: "JetBrains Mono Variable", ui-monospace, monospace;
-  --body: 0.9375rem;
-  --heading: 1.375rem;
-  --display: clamp(6rem, 11vw, 10rem);
+  --body: .9375rem;
+  --heading: clamp(1.25rem, 1.6vw, 1.5rem);
+  --display: clamp(8rem, 13.5vw, 15rem);
   color-scheme: light;
 }
 
-*, *::before, *::after {
-  box-sizing: border-box;
-}
+*, *::before, *::after { box-sizing: border-box; }
 
 html {
-  background: white;
+  background: var(--paper);
   color: var(--ink);
-  font: 400 100% / 1.65 var(--sans);
+  font-family: var(--sans);
   -webkit-text-size-adjust: 100%;
-  scroll-padding-top: 24px;
 }
 
-body, h1, h2, h3, p, ul, pre, figure {
-  margin: 0;
-}
-
-body, button, code, pre, kbd {
-  font-size: var(--body);
+body, h1, h2, h3, p, ul, pre, figure { margin: 0; }
+body { font-size: var(--body); line-height: 1.6; }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: url("/paper.webp") 0 0/480px;
+  opacity: .105;
 }
 
 h1 {
-  font: 500 var(--display) / 1 var(--serif);
-  letter-spacing: -0.07em;
+  font: 560 var(--display)/1 var(--serif);
+  letter-spacing: -.077em;
   font-variation-settings: "opsz" 60;
 }
 
 h2, h3, .brand {
-  font: 600 var(--heading) / 1.25 var(--serif);
-  letter-spacing: -0.03em;
+  font: 650 var(--heading)/1.2 var(--serif);
+  letter-spacing: -.035em;
 }
 
 a {
   color: inherit;
-  text-decoration-color: #aaa;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.22em;
-}
-
-a:hover, button:hover, summary:hover {
-  color: var(--red);
   text-decoration-color: currentColor;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .22em;
 }
 
-:focus-visible {
-  outline: 2px solid var(--red);
-  outline-offset: 4px;
-}
-
-button, summary {
-  font-family: inherit;
-  color: inherit;
-  cursor: pointer;
-}
-
+a:hover, button:hover, summary:hover { color: var(--red); }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+button, summary { cursor: pointer; }
 button {
+  font: inherit;
+  color: inherit;
   background: transparent;
   padding: 0;
   border: 0;
 }
-
 code, pre, kbd {
-  font-family: var(--mono);
+  font: 450 var(--body)/1.5 var(--mono);
   overflow-wrap: anywhere;
 }
-
-.wrap {
-  width: min(86%, 1160px);
-  margin-inline: auto;
+kbd {
+  border: 1px solid var(--rule);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  padding: 0 .3em;
 }
 
-.soft {
-  color: var(--soft);
-}
+.wrap { width: min(82%, 1360px); margin-inline: auto; }
+.soft { color: var(--soft); }
 
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-height: 50px;
-  padding: 0 24px;
-  border: 1px solid #c6c6c3;
-  border-radius: 8px;
-  font-weight: 580;
+  min-height: 54px;
+  font-weight: 630;
   text-decoration: none;
-  transition: border-color .2s, color .2s, background-color .2s;
-}
-
-.button:hover {
-  color: var(--ink);
-  border-color: var(--ink);
+  transition: color .2s;
 }
 
 .button.primary {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: white;
+  position: relative;
+  isolation: isolate;
+  padding: 0 28px;
+  color: var(--paper);
+  outline-color: var(--ink);
 }
-
-.button.primary:hover {
-  background: #383836;
+.button.primary::before {
+  content: "";
+  position: absolute;
+  inset: -4px -3px;
+  z-index: -1;
+  background: url("/stroke.webp") center / 100% 100% no-repeat;
+  transition: filter .2s;
 }
+.button.primary:hover::before { filter: brightness(.8); }
 
 .visually-hidden {
   position: absolute;
@@ -124,11 +113,14 @@ code, pre, kbd {
   white-space: nowrap;
 }
 
-@media (max-width: 900px) {
-  .wrap { width: 90%; }
-  :root { --heading: 1.25rem; }
+@media (max-width: 1080px) {
+  .wrap { width: 88%; }
 }
-
+@media (max-width: 760px) {
+  :root { --display: clamp(6.25rem, 25vw, 8rem); }
+  .button { min-height: 48px; gap: 7px; }
+  .button.primary { padding-inline: 19px; }
+}
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }

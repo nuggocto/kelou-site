@@ -3,7 +3,6 @@ import "@fontsource-variable/source-serif-4/standard.css";
 import "@fontsource-variable/dm-sans";
 import "@fontsource-variable/jetbrains-mono";
 import "../styles/global.css";
-import Mark from "../components/Mark.astro";
 import Seal from "../components/Seal.astro";
 import { REPO } from "../lib/changelog";
 
@@ -15,8 +14,8 @@ interface Props {
 
 const { title, description, version } = Astro.props;
 const canonical = new URL(Astro.url.pathname.replace(/index\.html$/, ""), Astro.site);
-const preview = new URL("/og.png?v=heron", Astro.site);
-const previewAlt = "Kelou, a Pomodoro timer for the Linux terminal. An ink-painted heron drinks from a water clock under a red sun.";
+const preview = new URL("/og.png?v=ink", Astro.site);
+const previewAlt = "Kelou, a Pomodoro timer for the Linux terminal. An ink-painted heron drinks from a water clock against misty mountains.";
 ---
 
 <!doctype html>
@@ -27,10 +26,10 @@ const previewAlt = "Kelou, a Pomodoro timer for the Linux terminal. An ink-paint
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
-    <link rel="icon" href="/favicon.svg?v=heron" type="image/svg+xml" sizes="any" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
-    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/favicon-32.png?v=ink" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg?v=ink" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=ink" sizes="180x180" />
+    <meta name="theme-color" content="#f8f4e9" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -47,7 +46,7 @@ const previewAlt = "Kelou, a Pomodoro timer for the Linux terminal. An ink-paint
   <body>
     <a class="visually-hidden skip" href="#main">Skip to content</a>
     <header class="wrap site-header">
-      <a class="brand" href="/" aria-label="Kelou home"><Mark />Kelou</a>
+      <a class="brand" href="/" aria-label="Kelou home"><img src="/favicon.svg?v=ink" alt="" width="48" height="44"/>Kelou</a>
       <nav aria-label="Main">
         <a href="/#features">Features</a>
         <a href="/#install">Install</a>
@@ -69,6 +68,17 @@ const previewAlt = "Kelou, a Pomodoro timer for the Linux terminal. An ink-paint
     </main>
 
     <footer class="wrap site-footer">
+      <div class="horizon">
+        <a href="#main" aria-label="Back to top" title="Back to top">
+          <svg width="112" height="70" viewBox="0 0 160 100" aria-hidden="true">
+            <circle cx="87" cy="48" r="39" fill="var(--red)"/>
+            <path fill="var(--paper)" d="M37 69H121L40 72ZM47 77H124V79H47ZM53 83H119L56 86Z"/>
+            <path fill="currentColor" d="M86 54Q95 37 83 11L96 26 94 16Q111 42 100 52ZM70 52C42 37 40 14 15 2L22 12 9 6 22 22 4 14Q16 30 30 35L16 32Q28 43 50 46L41 49Q57 54 70 52L10 78 73 56 24 78 79 58Q114 67 117 45 119 35 129 38L159 42 128 33Q116 26 110 39C102 56 89 40 74 31Q56 24 43 14L32 10Q59 36 70 52Z"/>
+            <path fill="var(--paper)" d="M49 32 83 48 68 45ZM92 55Q112 55 113 40 110 57 92 55Z"/>
+            <circle cx="124" cy="34" r="1.5" fill="var(--paper)"/>
+          </svg>
+        </a>
+      </div>
       <div class="footer-about">
         <Seal height={56} />
         <p>
@@ -88,7 +98,8 @@ const previewAlt = "Kelou, a Pomodoro timer for the Linux terminal. An ink-paint
 
 <style>
   .skip:focus {
-    position: static;
+    z-index: 3;
+    background: var(--paper);
     width: auto;
     height: auto;
     clip-path: none;
@@ -104,31 +115,43 @@ const previewAlt = "Kelou, a Pomodoro timer for the Linux terminal. An ink-paint
     gap: 24px;
   }
   .site-header {
-    padding-top: 32px;
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 2;
+    height: clamp(88px, 7.5vw, 124px);
   }
   .brand, nav a {
     text-decoration: none;
   }
   .brand {
-    gap: 8px;
-    font-weight: 670;
+    gap: 10px;
+    font-weight: 710;
   }
   nav {
     gap: clamp(20px, 3vw, 42px);
-    font-weight: 500;
+    font-weight: 570;
   }
   .github {
     gap: 9px;
-    padding-left: clamp(20px, 3vw, 42px);
-    border-left: 1px solid var(--rule);
   }
   .site-footer {
-    padding: 48px 0;
-    border-top: 1px solid var(--rule);
-    margin-top: 88px;
+    padding-bottom: 48px;
     color: var(--soft);
     flex-wrap: wrap;
   }
+  .horizon {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 20px;
+    color: var(--ink);
+  }
+  .horizon::before, .horizon::after {
+    content: "";
+    flex: 1;
+    border-top: 1px solid var(--rule);
+  }
+  .horizon svg { display: block; }
   .footer-about {
     gap: 18px;
   }
@@ -139,16 +162,16 @@ const previewAlt = "Kelou, a Pomodoro timer for the Linux terminal. An ink-paint
     flex-wrap: wrap;
     gap: 12px 24px;
   }
-  @media (max-width: 700px) {
-    .site-header { padding-top: 20px; gap: 12px; }
+  @media (max-width: 760px) {
+    .site-header { height: 72px; gap: 12px; }
     .site-header nav { gap: 16px; }
-    .brand { gap: 4px; }
-    .brand :global(svg) { width: 36px; }
+    .brand { gap: 6px; }
+    .brand img { width: 32px; height: 32px; }
     .github { padding: 0; border: 0; }
     .github span, .arrow { display: none; }
-    .site-footer { margin-top: 56px; padding: 32px 0; }
+    .site-footer { padding-bottom: 32px; }
   }
-  @media (max-width: 460px) {
-    .site-header nav a:first-child { display: none; }
+  @media (max-width: 475px) {
+    .site-header nav a[href="/#changelog"] { display: none; }
   }
 </style>

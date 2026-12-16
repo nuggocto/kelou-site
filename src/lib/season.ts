@@ -25,15 +25,9 @@ const southernZones = new Set(`
 
 export const seasons = ["Winter", "Spring", "Summer", "Autumn"] as const;
 
-export function localScene(now: Date, zone: string) {
+export function localSeason(now: Date, zone: string) {
   const south = /^(Australia|Antarctica|America\/Argentina)\//.test(zone) || southernZones.has(zone);
   // Meteorological seasons begin in December, March, June and September.
   const month = (now.getMonth() + (south ? 6 : 0)) % 12;
-  const season = seasons[Math.floor(((month + 1) % 12) / 3)];
-  const hour = now.getHours();
-  const time = hour < 5 || hour >= 20 ? "night"
-    : hour < 12 ? "morning"
-    : hour < 17 ? "afternoon"
-    : "evening";
-  return { season, time };
+  return seasons[Math.floor(((month + 1) % 12) / 3)];
 }

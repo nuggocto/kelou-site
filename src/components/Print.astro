@@ -1,0 +1,173 @@
+---
+import Pond from "./Pond.astro";
+
+interface Props {
+  lost?: boolean;
+}
+
+const { lost = false } = Astro.props;
+---
+
+<section class:list={["print", { lost }]} aria-labelledby="name">
+  <div class="scene">
+    <div class="art"><Pond lost={lost} /></div>
+    <div class="wrap intro">
+      <slot />
+    </div>
+  </div>
+  <div class="controls" hidden>
+    <div class="wrap">
+      <button class="motion" type="button">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <circle cx="10" cy="10" r="9" stroke="currentColor" fill="none" stroke-width="1.3"/>
+          <path class="pause" d="M7 6H9V14H7ZM11 6H13V14H11Z"/>
+          <path class="play" d="M7 5 15 10 7 15Z"/>
+        </svg>
+        <span></span>
+      </button>
+      <a href="/#features" aria-label="Explore features">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M12 2v19M4 13l8 8 8-8"/>
+        </svg>
+      </a>
+      <div class="seasons">
+        <button type="button" value="-1" aria-label="Previous season">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m13 4-6 6 6 6"/></svg>
+        </button>
+        <svg class="weather" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="winter" d="M12 1V23M2 6 22 18M2 18 22 6M9 3 12 6 15 3M9 21 12 18 15 21M2 10 6 8 5 4M19 20 18 16 22 14M2 14 6 16 5 20M19 4 18 8 22 10"/>
+          <g class="spring"><circle cx="12" cy="12" r="2"/><path d="M8 6a4 4 0 1 1 8 0 4 4 0 1 1 4 7 4 4 0 1 1-5 6 4 4 0 1 1-7-1 4 4 0 0 1-4-7A4 4 0 0 1 8 6Z"/></g>
+          <g class="summer"><circle cx="12" cy="12" r="5"/><path d="M12 1V3M12 21V23M1 12H3M21 12H23M4 4 6 6M20 20 18 18M4 20 6 18M20 4 18 6"/></g>
+          <path class="autumn" d="M6 17c-7-13 11-11 14-15 1 8 2 20-12 17m-5 3 12-12"/>
+        </svg>
+        <span aria-live="polite"></span>
+        <button type="button" value="1" aria-label="Next season">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { localSeason, seasons } from "../lib/season";
+
+  const print = document.querySelector<HTMLElement>(".print")!;
+  const controls = print.querySelector<HTMLElement>(".controls")!;
+  const season = print.querySelector(".seasons span")!;
+  const motion = print.querySelector(".motion")!;
+  const preference = matchMedia("(prefers-reduced-motion: reduce)");
+
+  function showSeason(index: number) {
+    const name = seasons[(index + seasons.length) % seasons.length];
+    print.dataset.season = name;
+    season.textContent = name;
+  }
+  const local = localSeason(new Date(), Intl.DateTimeFormat().resolvedOptions().timeZone);
+  showSeason(seasons.indexOf(local));
+  for (const button of print.querySelectorAll<HTMLButtonElement>(".seasons button")) {
+    button.addEventListener("click", () => {
+      showSeason(seasons.findIndex(s => s === print.dataset.season) + Number(button.value));
+    });
+  }
+
+  function setPaused(paused: boolean) {
+    print.classList.toggle("paused", paused);
+    motion.querySelector("span")!.textContent = paused ? "Play motion" : "Pause motion";
+  }
+  setPaused(preference.matches);
+  preference.addEventListener("change", () => setPaused(preference.matches));
+  motion.addEventListener("click", () => setPaused(!print.classList.contains("paused")));
+  controls.hidden = false;
+</script>
+
+<style>
+  .lost { margin-bottom: 36px; }
+  .scene {
+    position: relative;
+    isolation: isolate;
+    background: var(--paper);
+    height: clamp(max(652px, 51vw), calc(100svh - 68px), max(700px, 62vw));
+    overflow: hidden;
+  }
+  .art { position: absolute; inset: 0; z-index: -1; mix-blend-mode: multiply; }
+  .intro {
+    position: relative;
+    top: 42%;
+    transform: translateY(-50%);
+  }
+  .intro :global(h1) {
+    display: flex;
+    align-items: center;
+    gap: .055em;
+    margin-left: -.08em;
+  }
+  .intro :global(h1 img) {
+    display: block;
+    width: 2.26em;
+    height: auto;
+  }
+  .lost .intro :global(h1 img) { width: 1.65em; }
+  .intro :global(h1 svg) {
+    height: .31em;
+    width: auto;
+    transform: translate(-60%, -45%) rotate(3deg);
+  }
+  .intro :global(.lede) {
+    max-width: min(36vw, 18.5em);
+    font-family: var(--serif);
+    font-size: var(--heading);
+    letter-spacing: -.025em;
+    line-height: 1.45;
+    margin: .9em 0 1.35em;
+    text-wrap: balance;
+  }
+  .intro :global(.actions) { display: flex; align-items: center; gap: 30px; }
+  .controls .wrap {
+    height: 68px;
+    display: grid;
+    align-items: center;
+    grid-template-columns: 1fr auto 1fr;
+    font-weight: 500;
+  }
+  .controls a, button, .seasons { display: flex; align-items: center; justify-content: center; }
+  .seasons { justify-self: end; margin-right: -12px; }
+  .seasons span { min-width: 4.5em; text-align: center; }
+  .weather > * { display: none; }
+  [data-season="Winter"] .winter,
+  [data-season="Spring"] .spring,
+  [data-season="Summer"] .summer,
+  [data-season="Autumn"] .autumn { display: block; color: var(--red); }
+  .controls a, button { min-width: 44px; min-height: 44px; }
+  .motion { gap: 8px; justify-self: start; }
+  .paused .pause, .print:not(.paused) .play { display: none; }
+  @media (min-width: 2000px) {
+    .intro { width: 72%; }
+  }
+  @media (max-width: 1080px) and (min-width: 761px) {
+    .scene { height: clamp(590px, 68vw, 680px); }
+    .art { right: -1%; }
+    .intro :global(.lede) { max-width: 39vw; }
+    .intro :global(.actions) { gap: 20px; }
+  }
+  @media (max-width: 900px) and (min-width: 761px) {
+    .intro :global(.lede) { max-width: 40vw; }
+    .intro :global(.button.primary) { padding-inline: 18px; }
+  }
+  @media (max-width: 760px) {
+    .scene { height: auto; }
+    .intro { top: auto; transform: none; text-align: center; padding-top: 104px; }
+    .intro :global(h1), .intro :global(.actions) { justify-content: center; gap: 18px; }
+    .intro :global(h1) { gap: .05em; }
+    .intro :global(.lede) { max-width: 20em; margin: 12px auto 22px; }
+    .art { position: relative; width: 100%; margin-top: 6vw; aspect-ratio: 1.47; }
+    .scene { display: flex; flex-direction: column-reverse; }
+    .controls .wrap { height: 58px; grid-template-columns: 1fr 1fr; }
+    .controls a { display: none; }
+  }
+  @media (max-width: 355px) {
+    .weather { display: none; }
+    .intro :global(.actions) { gap: 12px; }
+    .intro :global(.button.primary) { padding-inline: 12px; }
+  }
+</style>

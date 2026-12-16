@@ -1,0 +1,177 @@
+---
+interface Props {
+  lost: boolean;
+}
+
+const { lost } = Astro.props;
+const marks = [
+  { season: "Winter", mark: "snow", count: 40 },
+  { season: "Spring", mark: "blossom", count: 12 },
+  { season: "Autumn", mark: "leaf", count: 7 },
+];
+---
+
+<div class="pond">
+  <div class="mountains"></div>
+  <div class="painting">
+    <img src="/heron.webp" width="1536" height="1024" fetchpriority="high" alt="An ink-painted heron bends over a water clock. Mist rises between the mountain peaks behind it." />
+    <svg viewBox="0 0 1536 1024" aria-hidden="true">
+      <defs>
+        <circle id="snow" r="4.3" fill="#879796"/>
+        <path id="blossom" fill="#cd6e69" d="M-14 3C-10-10 9-14 13-9L9-5Q19-5 11 4T-14 3Z"/>
+        <path id="leaf" fill="#b23819" d="M-20 7Q-13-8-4-10L-7-6Q5-15 18-11L9 0 15-3Q9 12-20 7Z"/>
+        <path id="goose" d="M-40-18C-27-12-22-20-4-3L2-1Q11-13 22-10L40-12Q20-7 12-4L4 3 8 7-1 5Q-10-5-21-9Z"/>
+      </defs>
+      <g fill="#35332e" class="flock">
+        <use href="#goose" transform="translate(53 217) scale(.8) rotate(-17)"/>
+        <use href="#goose" transform="translate(114 167) scale(.53) rotate(13)"/>
+        <use href="#goose" transform="translate(167 175) scale(.34)"/>
+        <use href="#goose" transform="translate(23 267) scale(.42) rotate(-9)"/>
+        <use href="#goose" transform="translate(-29 279) scale(.28) rotate(20)"/>
+      </g>
+      {marks.map(({ season, mark, count }) => (
+        <g class={season}>
+          {Array.from({ length: count }, (_, i) => {
+            const duration = 13 + (i * 3) % 10;
+            const x = 25 + (i * 569 + i * i * 19) % 1490;
+            return (
+              <g transform={`translate(${x} 0)`}>
+                <g class="fall" style={`--delay:-${duration * (i * .618 % 1)}s; --period:${duration}s`}>
+                  <use href={`#${mark}`} class="drift"/>
+                </g>
+              </g>
+            );
+          })}
+        </g>
+      ))}
+      <g class="Summer">
+        <g class="dragonfly">
+          <path fill="none" stroke="#484438" stroke-width="1.5" d="M0 0C-12 -4 -48 -37 -50 -25S-19 -3 0 0C-21 -12 -51 -11 -47 -3Q-43 4 0 0M0 0C12 -4 48 -37 50 -25S19 -3 0 0C21 -12 51 -11 47 -3Q43 4 0 0"/>
+          <path fill="#ac301d" d="M-4 -6Q0 -10 4 -6L1 30H-1Z"/>
+          <circle cy="-7" r="4" fill="var(--ink)"/>
+        </g>
+      </g>
+      <path class="drop" d="M261 729q-10 14-10 21a10 10 0 0 0 20 0q0-7-10-21" fill="var(--ink)"/>
+      <ellipse class="wave" cx="261" cy="796" rx="80" ry="10" stroke="var(--ink)" stroke-width="3" fill="none"/>
+      {lost && (
+        <g transform="translate(1176 952)" fill="#474837">
+          <path opacity=".74" d="M-112 -3C-177 -15 -167 12 -111 7L-101 2 -100 7C-39 6 -47 -10 -105 -4L-103 2ZM14 3C123 -11 137 18 24 19L8 10 13 19C-71 21 -94 -1 1 2Z"/>
+          <path opacity=".54" d="M-82 29C-151 29 -147 14 -71 18L-61 24 -62 18C-7 16 0 29 -82 29ZM-34 7Q5 0 51 9L25 5 0 11Z"/>
+          <path fill="#a72a17" d="M0 10Q-27 9 -41 -15L-15 -11 -24 -34 -8 -21 0 -43 11 -19 25 -33 17 -10 39 -16Q30 8 0 10Z"/>
+          <path fill="#efb495" d="M0 7Q-17 3 -25 -11L-8 -5 0 -24 7 -6 22 -11Q17 2 0 7Z"/>
+        </g>
+      )}
+    </svg>
+  </div>
+  <svg class="lake" viewBox="0 0 1600 880" preserveAspectRatio="none" aria-hidden="true">
+    <g class="ripples" fill="none" stroke="var(--ink)" stroke-width="1.4"></g>
+  </svg>
+</div>
+
+<script>
+  const scene = document.querySelector<HTMLElement>(".scene")!;
+  const lake = scene.querySelector<SVGSVGElement>(".lake")!;
+  const ripples = lake.querySelector(".ripples")!;
+  scene.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0 || scene.closest(".paused")) return;
+    const matrix = lake.getScreenCTM();
+    if (!matrix) return;
+    const { x, y } = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
+    if (y < 670) return;
+    const ring = document.createElementNS("http://www.w3.org/2000/svg", "ellipse");
+    ring.setAttribute("rx", "95");
+    ring.setAttribute("ry", "15");
+    ripples.append(ring);
+    const motion = ring.animate([
+      { transform: `translate(${x}px, ${y}px) scale(.05)`, opacity: .8 },
+      { transform: `translate(${x}px, ${y}px) scale(1.5)`, opacity: 0 },
+    ], { duration: 1500, easing: "ease-out" });
+    motion.onfinish = () => ring.remove();
+  });
+</script>
+
+<style>
+  .pond, svg, .mountains {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .painting {
+    position: absolute;
+    width: 58%;
+    right: 2%;
+    bottom: 9%;
+    mix-blend-mode: multiply;
+  }
+  .painting img { display: block; width: 100%; height: auto; }
+  .mountains {
+    background: #23282a;
+    mask: url("/mountains.webp") center / 100% 100% no-repeat;
+    mask-mode: luminance;
+    transition: background-color 1s;
+  }
+  @supports not (mask-mode: luminance) {
+    .mountains { display: none; }
+  }
+  :global([data-season="Autumn"]) .mountains { background: #702a12; }
+  :global([data-season="Spring"]) .mountains { background: #754d4d; }
+  :global([data-season="Summer"]) .mountains { background: #224840; }
+  :global(.print:not([data-season="Winter"])) .Winter,
+  :global(.print:not([data-season="Spring"])) .Spring,
+  :global(.print:not([data-season="Summer"])) .Summer,
+  :global(.print:not([data-season="Autumn"])) .Autumn { display: none; }
+  .flock { animation: soar 15s ease-in-out infinite alternate; }
+  .fall { animation: fall var(--period) linear infinite var(--delay); }
+  .drift { animation: drift 6s ease-in-out infinite alternate var(--delay); }
+  .dragonfly { animation: skim 14s ease-in-out infinite; }
+  .drop { animation: drip 5s ease-in infinite; }
+  .wave { opacity: 0; transform-origin: 261px 796px; animation: ripple 5s ease-out infinite; }
+  :global(.paused) .pond * { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.print:not([data-season])) .pond * { animation-play-state: paused; }
+    .mountains { transition: none; }
+  }
+  @keyframes drip {
+    0%, 50% { transform: translateY(0); }
+    59% { opacity: 1; transform: translateY(42px); }
+    60%, 76% { opacity: 0; transform: translateY(42px); }
+    77% { opacity: 0; transform: translateY(-13px); }
+    92%, 100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes ripple {
+    0%, 58% { transform: scale(.05); opacity: 0; }
+    60% { opacity: 1; }
+    90%, 100% { transform: scale(1.8); opacity: 0; }
+  }
+  @keyframes soar {
+    from { transform: translate(75px, -62px); }
+    to { transform: translate(126px, -110px); }
+  }
+  @keyframes fall {
+    0% { transform: translateY(210px); opacity: 0; }
+    25%, 85% { opacity: .58; }
+    100% { transform: translateY(924px); opacity: 0; }
+  }
+  @keyframes drift {
+    from { transform: translateX(-48px) rotate(-35deg); }
+    to { transform: translateX(16px) rotate(140deg); }
+  }
+  @keyframes skim {
+    0%, 100% { transform: translate(510px, 774px) rotate(-16deg); }
+    35% { transform: translate(612px, 642px) rotate(16deg); }
+    48% { transform: translate(609px, 628px) rotate(6deg); }
+    64% { transform: translate(644px, 665px) rotate(-10deg); }
+  }
+  @media (max-width: 1080px) {
+    .painting { width: 59%; right: 0; bottom: 14%; }
+  }
+  @media (min-width: 761px) and (max-width: 900px) {
+    .flock use:nth-child(n+4) { display: none; }
+  }
+  @media (max-width: 760px) {
+    .painting { width: 91%; right: 0; bottom: 2%; }
+    .mountains { width: 123%; left: -9%; }
+  }
+</style>

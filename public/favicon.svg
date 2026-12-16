@@ -1,11 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
-  <style>
-    .heron { fill: #191918 }
-    @media (prefers-color-scheme: dark) {
-      .heron { fill: #fff }
-    }
-  </style>
-  <circle cx="77" cy="21" r="14" fill="#df251a"/>
-  <path class="heron" d="M56 57Q59 37 40 11Q53 19 60 33L57 21Q69 36 64 55Z"/>
-  <path class="heron" d="M12 12C26 27 47 30 55 51Q59 58 62 54C66 47 66 40 75 40Q80 40 82 44L96 50L78 48Q74 47 72 52Q68 73 42 67L6 86L28 68L1 79L40 55Q24 54 12 43L30 48Q13 40 4 27Q17 38 33 41Q15 33 5 17L28 32Q18 25 12 12Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 72">
+  <path fill="#ba3120" d="M66 31C68 48 52 59 37 58 22 58 11 46 12 30 12 15 23 5 38 4 53 3 65 15 66 31Z"/>
+  <path fill="#faf6ea" d="M12 37 68 39 21 41ZM21 45 63 44 57 47Z"/>
+  <path fill="#211f1a" d="M44 40Q56 25 51 3L57 13 59 7Q63 27 52 39ZM40 42C25 37 8 25 2 5Q15 16 28 19L17 8C36 17 42 21 44 33Q50 41 54 34 57 24 65 28L80 34 65 32Q61 31 60 35C58 47 48 49 37 47L4 66 28 48 0 62 32 41 16 32Z"/>
+  <path fill="#faf6ea" d="M13 18Q29 23 39 36ZM35 36 52 42 43 41Z"/>
+  <circle cx="63" cy="30" r=".95" fill="#faf6ea"/>
 </svg>
